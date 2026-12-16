@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doomsday briefing</title>
+<meta name="claude:search" content="A fan-made, non-commercial pre-watch guide for the Avengers: Doomsday movie, in English, Kannada and Telugu. Friends can explore the three colliding universes, flip concept cards, browse every character by team, tick off a watchlist and take a quiz before the India release. Dark iron-and-emerald look with a glowing armoured mask, like a movie briefing dossier.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;700;900&family=Noto+Sans+Telugu:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#060907;--bg2:#0c120e;--panel:#111a14;--line:#22322a;--ink:#e8efe9;--mute:#9db0a3;--doom:#35e07a;--doom2:#0f6b39;--brass:#d2aa52;--fire:#ff5a36;
+--head:"Anton","Noto Sans Kannada","Noto Sans Telugu",Impact,sans-serif;--body:"Barlow","Noto Sans Kannada","Noto Sans Telugu",system-ui,sans-serif}
+:root[lang=kn]{--head:"Noto Sans Kannada",Anton,sans-serif;--body:"Noto Sans Kannada",Barlow,sans-serif}
+:root[lang=te]{--head:"Noto Sans Telugu",Anton,sans-serif;--body:"Noto Sans Telugu",Barlow,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
+html{scroll-padding-top:120px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+h1,h2,h3{font-family:var(--head);line-height:1.08;margin:0 0 .4em;font-weight:900;letter-spacing:.01em}
+:root[lang=en] h1,:root[lang=en] h2,:root[lang=en] h3{font-weight:400}
+h2{font-size:clamp(30px,5vw,48px)}
+h3{font-size:22px}
+a{color:var(--doom)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--brass);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.lede{color:var(--mute);max-width:68ch;margin:0 0 28px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(6,9,7,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:10px}
+.brand{font-family:"Anton",sans-serif;font-size:22px;letter-spacing:.04em;color:var(--doom);text-decoration:none;margin-right:auto}
+.langs{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.langs button{background:none;border:0;padding:8px 14px;min-height:44px;font-weight:700;color:var(--mute)}
+.langs button[aria-pressed=true]{background:var(--doom);color:#04140a}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:15px;font-weight:600}
+nav.scroll a:hover{border-color:var(--doom)}
+
+/* hero */
+.hero{position:relative;padding:40px 0 56px;border:0;background:radial-gradient(ellipse 60% 70% at 72% 45%,rgba(53,224,122,.18),transparent 70%),linear-gradient(180deg,#0a120d,var(--bg))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.mask{order:-1;max-width:340px;margin:0 auto}}
+.kicker{color:var(--brass);font-weight:700;margin:0 0 8px}
+.hero h1{font-size:clamp(44px,7.5vw,92px);margin-bottom:.25em}
+.hero h1 span{color:var(--doom);display:block}
+.hero p.sub{font-size:19px;color:#cfdcd2;max-width:52ch}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0 10px;max-width:480px}
+.count div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 6px;text-align:center}
+.count b{display:block;font-family:"Anton",sans-serif;font-size:clamp(30px,5vw,44px);color:var(--doom);line-height:1.1;font-weight:400}
+.count small{color:var(--mute);font-size:13px}
+.when{color:var(--brass);font-weight:700;margin:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:28px}
+.facts div{background:var(--bg2);padding:14px 16px}
+.facts small{display:block;color:var(--mute);font-size:13px}
+.facts b{font-size:17px}
+.mask svg{width:100%;height:auto;display:block;filter:drop-shadow(0 0 40px rgba(53,224,122,.25))}
+.eye{animation:glow 3.2s ease-in-out infinite}
+@keyframes glow{50%{opacity:.45}}
+.spoil{display:inline-block;margin-top:18px;font-size:14px;color:var(--mute);border:1px dashed var(--line);border-radius:8px;padding:6px 12px}
+
+/* universes */
+.uni{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:820px){.uni{grid-template-columns:minmax(0,1fr)}}
+.orbs{position:relative;aspect-ratio:1/0.85;max-width:520px;width:100%;margin:0 auto}
+.orb{position:absolute;width:46%;aspect-ratio:1;border-radius:50%;border:2px solid;display:grid;place-items:center;text-align:center;font-weight:700;padding:10px;transition:transform .6s,box-shadow .3s;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.12),transparent 60%)}
+.orb span{font-family:var(--head);font-size:clamp(15px,2.4vw,21px);line-height:1.15}
+.orb small{display:block;font-family:var(--body);font-weight:400;font-size:13px;opacity:.85}
+.orb[aria-pressed=true]{box-shadow:0 0 0 4px var(--bg),0 0 0 7px currentColor,0 0 50px currentColor}
+.o1{left:27%;top:0;color:var(--doom);background-color:rgba(53,224,122,.12)}
+.o2{left:0;top:42%;color:#5fb6ff;background-color:rgba(95,182,255,.12)}
+.o3{left:54%;top:42%;color:var(--brass);background-color:rgba(210,170,82,.12)}
+.orbs.crash .o1{transform:translateY(16%)}.orbs.crash .o2{transform:translate(14%,-8%)}.orbs.crash .o3{transform:translate(-14%,-8%)}
+.orbs.crash::after{content:"";position:absolute;left:50%;top:52%;width:18%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#fff,var(--fire) 40%,transparent 70%);animation:boom 1.2s ease-out infinite}
+@keyframes boom{0%{scale:.4;opacity:1}100%{scale:1.6;opacity:0}}
+.upanel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;min-height:240px}
+.upanel ul{padding-left:20px;margin:10px 0 0}
+.btn{background:var(--doom);color:#04140a;border:0;border-radius:999px;padding:12px 22px;font-weight:700;min-height:44px}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px}
+@media(max-width:820px){.tl{grid-template-columns:minmax(0,1fr)}}
+.tl ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tl li button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 14px;min-height:44px;position:relative;color:var(--mute)}
+.tl li button::before{content:"";position:absolute;left:-7px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--line)}
+.tl li button[aria-pressed=true]{color:var(--ink);background:var(--panel)}
+.tl li button[aria-pressed=true]::before{background:var(--doom);box-shadow:0 0 12px var(--doom)}
+.tl li b{display:block;color:var(--brass);font-size:13px}
+.tcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px;align-self:start;position:sticky;top:130px}
+.tcard .yr{font-family:"Anton",sans-serif;font-size:64px;color:var(--doom2);line-height:1;-webkit-text-stroke:1px var(--doom)}
+.why{border-left:3px solid var(--brass);padding:8px 14px;background:rgba(210,170,82,.08);margin-top:16px}
+.why b{color:var(--brass)}
+.tnav{display:flex;gap:10px;margin-top:18px}
+
+/* concepts */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.flip{perspective:1000px;background:none;border:0;padding:0;min-height:230px;text-align:left}
+.flip .in{position:relative;width:100%;height:100%;min-height:230px;transition:transform .6s;transform-style:preserve-3d}
+.flip[aria-pressed=true] .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:20px;border:1px solid var(--line);display:flex;flex-direction:column}
+.front{background:linear-gradient(160deg,#142219,#0b120d);justify-content:flex-end}
+.front .ic{font-family:"Anton",sans-serif;font-size:56px;color:var(--doom);opacity:.25;position:absolute;top:8px;right:16px;line-height:1}
+.front h3{font-size:24px;margin:0}
+.front small{color:var(--mute)}
+.back{background:#0f1f15;transform:rotateY(180deg);border-color:var(--doom2);font-size:15.5px;line-height:1.5;overflow:auto}
+
+/* characters */
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;align-items:center}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{flex:1 1 220px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:10px 16px;color:var(--ink);font:16px var(--body);min-height:44px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.ch{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;display:flex;gap:12px;align-items:center;transition:border-color .2s,transform .2s}
+.ch:hover{border-color:var(--c);transform:translateY(-2px)}
+.badge{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-family:"Anton",sans-serif;font-size:20px;color:#061008;background:radial-gradient(circle at 35% 30%,#fff8,transparent 55%),var(--c)}
+.ch b{display:block;line-height:1.25}
+.ch small{color:var(--mute);font-size:13px}
+.count-line{color:var(--mute);font-size:14px;margin:0 0 10px}
+
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;place-items:center;z-index:50;padding:16px}
+.modal.open{display:grid}
+.mbox{background:var(--bg2);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:16px;max-width:560px;width:100%;padding:26px;max-height:90vh;overflow:auto;position:relative}
+.mbox .badge{width:72px;height:72px;font-size:26px;margin-bottom:12px}
+.mbox dl{margin:16px 0 0}
+.mbox dt{color:var(--brass);font-weight:700;font-size:14px;margin-top:12px}
+.mbox dd{margin:2px 0 0}
+.x{position:absolute;top:10px;right:10px;background:var(--panel);border:1px solid var(--line);border-radius:50%;width:44px;height:44px;font-size:22px}
+
+/* watchlist */
+.wl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:820px){.wl{grid-template-columns:minmax(0,1fr)}}
+.wl h3{color:var(--brass)}
+.wl label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--panel);cursor:pointer}
+.wl input{width:22px;height:22px;accent-color:var(--doom);flex:none;margin-top:2px}
+.wl label.done{opacity:.6}
+.wl label.done b{text-decoration:line-through}
+.wl small{display:block;color:var(--mute);font-size:14px}
+.prog{height:14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);overflow:hidden;margin:8px 0 6px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--doom2),var(--doom));transition:width .4s}
+
+/* quiz */
+.quiz{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;max-width:760px}
+.qtop{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:10px}
+.opts{display:grid;gap:10px;margin:18px 0}
+.opt{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-align:left;min-height:44px}
+.opt:hover:not(:disabled){border-color:var(--doom)}
+.opt.ok{border-color:var(--doom);background:rgba(53,224,122,.15)}
+.opt.no{border-color:var(--fire);background:rgba(255,90,54,.12)}
+.opt:disabled{cursor:default}
+.big{font-family:"Anton",sans-serif;font-size:80px;color:var(--doom);line-height:1}
+
+/* tips */
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.tip{border-top:3px solid var(--doom);background:var(--panel);padding:20px;border-radius:0 0 12px 12px}
+.tip b{font-family:"Anton",sans-serif;font-size:40px;color:var(--brass);display:block;line-height:1;font-weight:400}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">DOOMSDAY · BRIEFING</a>
+    <div class="langs" role="group" aria-label="Language">
+      <button data-l="en">EN</button><button data-l="kn">ಕನ್ನಡ</button><button data-l="te">తెలుగు</button>
+    </div>
+  </div>
+  <div class="wrap"><nav class="scroll" id="nav"></nav></div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker" data-t="kicker">Fan briefing for the India release</p>
+      <h1><span data-t="h1a">Before you watch</span><span>Doomsday</span></h1>
+      <p class="sub" data-t="sub">Everything your gang needs to walk in ready.</p>
+      <div class="count" id="count"></div>
+      <p class="when" id="when"></p>
+      <div class="facts" id="facts"></div>
+      <span class="spoil" data-t="spoil">Spoiler-free</span>
+    </div>
+    <div class="mask" aria-hidden="true">
+      <svg viewBox="0 0 400 440">
+        <defs>
+          <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfd8d2"/><stop offset=".45" stop-color="#7d8a83"/><stop offset="1" stop-color="#2c3631"/></linearGradient>
+          <linearGradient id="hood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f7a45"/><stop offset="1" stop-color="#061f10"/></linearGradient>
+          <radialGradient id="eg"><stop offset="0" stop-color="#eafff1"/><stop offset=".4" stop-color="#35e07a"/><stop offset="1" stop-color="#35e07a" stop-opacity="0"/></radialGradient>
+        </defs>
+        <path d="M200 10C95 10 40 100 38 210c-2 110 30 190 52 230h220c22-40 54-120 52-230C360 100 305 10 200 10Z" fill="url(#hood)"/>
+        <path d="M200 40c-40 0-70 10-80 18" stroke="#2c9a5a" stroke-width="3" fill="none" opacity=".6"/>
+        <path d="M200 70c-62 0-98 40-100 110-2 60 10 130 40 175 18 28 40 40 60 40s42-12 60-40c30-45 42-115 40-175-2-70-38-110-100-110Z" fill="url(#steel)" stroke="#1c2420" stroke-width="3"/>
+        <path d="M200 72v318" stroke="#3b4741" stroke-width="2"/>
+        <path d="M112 175c30-12 60-14 76-6M288 175c-30-12-60-14-76-6" stroke="#2b3530" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M122 195l60 4-8 16-48-4z M278 195l-60 4 8 16 48-4z" fill="#030805"/>
+        <g class="eye"><ellipse cx="152" cy="205" rx="36" ry="14" fill="url(#eg)"/><ellipse cx="248" cy="205" rx="36" ry="14" fill="url(#eg)"/></g>
+        <path d="M200 230l-14 60h28z" fill="#5b6862" opacity=".7"/>
+        <rect x="160" y="310" width="80" height="34" rx="6" fill="#141b17"/>
+        <g stroke="#56635c" stroke-width="3"><path d="M172 312v30M186 312v30M200 312v30M214 312v30M228 312v30"/></g>
+        <g fill="#2b3530"><circle cx="118" cy="140" r="5"/><circle cx="282" cy="140" r="5"/><circle cx="125" cy="300" r="5"/><circle cx="275" cy="300" r="5"/><circle cx="200" cy="96" r="5"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="universes"><div class="wrap">
+  <h2 data-t="uh">Three universes, one collision course</h2>
+  <p class="lede" data-t="ul">.</p>
+  <div class="uni">
+    <div>
+      <div class="orbs" id="orbs"></div>
+      <div style="text-align:center;margin-top:14px"><button class="btn" id="crash" data-t="crash">Collide them</button></div>
+    </div>
+    <div class="upanel" id="upanel" aria-live="polite"></div>
+  </div>
+  <p class="note" data-t="unote">.</p>
+</div></section>
+
+<section id="story"><div class="wrap">
+  <h2 data-t="sh">The story so far</h2>
+  <p class="lede" data-t="sl">.</p>
+  <div class="tl"><ol id="tlist"></ol><div class="tcard" id="tcard" aria-live="polite"></div></div>
+</div></section>
+
+<section id="concepts"><div class="wrap">
+  <h2 data-t="ch">Concepts to know</h2>
+  <p class="lede" data-t="cl">.</p>
+  <div class="grid" id="cgrid"></div>
+</div></section>
+
+<section id="characters"><div class="wrap">
+  <h2 data-t="xh">Who's who</h2>
+  <p class="lede" data-t="xl">.</p>
+  <div class="tools"><input class="search" id="q" type="search" aria-label="Search"><div id="chips" style="display:contents"></div></div>
+  <p class="count-line" id="ccount"></p>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section id="watch"><div class="wrap">
+  <h2 data-t="wh">Your catch-up watchlist</h2>
+  <p class="lede" data-t="wlede">.</p>
+  <div class="prog"><i id="pbar" style="width:0"></i></div>
+  <p class="count-line" id="ptext"></p>
+  <div class="wl" id="wl"></div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2 data-t="qh">Are you Doomsday-ready?</h2>
+  <p class="lede" data-t="ql">.</p>
+  <div class="quiz" id="qbox" aria-live="polite"></div>
+</div></section>
+
+<section id="tips"><div class="wrap">
+  <h2 data-t="th">Theatre tips</h2>
+  <div class="tips" id="tipgrid"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap" data-t="foot">.</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
+
+<script>
+{
+/* ---------- UI text ---------- */
+const UI = {
+en:{
+ nav:["Universes","Story so far","Concepts","Characters","Watchlist","Quiz","Tips"],
+ kicker:"Fan briefing for the India release",
+ h1a:"Before you watch",
+ sub:"Every hero, the villain and the multiverse stuff, explained in ten fun minutes, so nobody in the gang asks “wait, who is that?” in the theatre.",
+ cd:["days","hours","mins","secs"],
+ when:"In Indian theatres from Thursday, 17 December 2026",
+ out:"It’s out! Grab your tickets and go.",
+ facts:[["Release in India","17 Dec 2026"],["Runtime","2 h 45 min"],["Directors","Anthony & Joe Russo"],["Set","14 months after Thunderbolts*"],["Up next","Avengers: Secret Wars (Dec 2027)"]],
+ spoil:"Spoiler-free: only what earlier films and official trailers already showed.",
+ uh:"Three universes, one collision course",
+ ul:"The official synopsis says heroes “from three distinct universes” are set on a deadly collision course. Tap a world to see who lives there, then smash them together.",
+ crash:"Collide them", uncrash:"Pull them apart",
+ unote:"Marvel hasn’t officially named the three worlds. This is the clear read from the earlier films and trailers.",
+ who:"Who’s from here",
+ sh:"The story so far",
+ sl:"Nine stops that lead straight into Doomsday. Tap each one, or use the arrows.",
+ whyLabel:"Why it matters tomorrow:", prev:"Previous", next:"Next",
+ ch:"Concepts to know",
+ cl:"Tap a card to flip it. These are the ideas the movie will assume you already know.",
+ tap:"Tap to flip",
+ xh:"Who’s who",
+ xl:"The confirmed lineup, grouped by team. Tap anyone for where we last saw them and why they matter.",
+ search:"Search a hero or actor…", all:"All", shown:"characters shown",
+ played:"Played by", last:"Last seen in", know:"What to know", close:"Close",
+ wh:"Your catch-up watchlist",
+ wlede:"No time to watch everything tonight? Start with the must-sees. Your ticks are saved on this device.",
+ must:"Must watch", nice:"Nice to have", prog:"watched",
+ qh:"Are you Doomsday-ready?",
+ ql:"Ten quick questions. Beat 8 and you’re cleared for the theatre.",
+ q:"Question", score:"Score", nextQ:"Next question", seeScore:"See my score", again:"Play again",
+ res:["Go back to the watchlist, soldier!","Not bad. Read the character cards once more.","Doomsday-ready. Latveria fears you."],
+ th:"Theatre tips",
+ tips:[["2:45","It’s a long one. Plan your snacks and your break before the lights go down."],["Stay","Marvel tradition: stay till the very end of the credits."],["Hush","Spoiler pact: no posting scenes in the group chat until everyone has watched."],["IMAX","Book early. Big-screen and IMAX shows fill up fast on opening day."]],
+ foot:"A fan-made guide for friends. Not for sale or any commercial use. Not affiliated with or endorsed by Marvel Studios or Disney; all characters and names belong to their owners."
+},
+kn:{
+ nav:["ವಿಶ್ವಗಳು","ಇಲ್ಲಿಯವರೆಗಿನ ಕಥೆ","ಕಲ್ಪನೆಗಳು","ಪಾತ್ರಗಳು","ವೀಕ್ಷಣಾ ಪಟ್ಟಿ","ಕ್ವಿಜ್","ಸಲಹೆಗಳು"],
+ kicker:"ಭಾರತ ಬಿಡುಗಡೆಗಾಗಿ ಅಭಿಮಾನಿಗಳ ಮಾರ್ಗದರ್ಶಿ",
+ h1a:"ನೋಡುವ ಮುನ್ನ ತಿಳಿಯಿರಿ",
+ sub:"ಎಲ್ಲಾ ಹೀರೋಗಳು, ವಿಲನ್ ಮತ್ತು ಮಲ್ಟಿವರ್ಸ್ ವಿಷಯ — ಹತ್ತು ನಿಮಿಷದಲ್ಲಿ ಮಜವಾಗಿ. ಥಿಯೇಟರ್‌ನಲ್ಲಿ ಯಾರೂ “ಇವನು ಯಾರು?” ಎಂದು ಕೇಳಬೇಕಿಲ್ಲ.",
+ cd:["ದಿನ","ಗಂಟೆ","ನಿಮಿಷ","ಸೆಕೆಂಡು"],
+ when:"ಗುರುವಾರ, 17 ಡಿಸೆಂಬರ್ 2026 ರಿಂದ ಭಾರತದ ಥಿಯೇಟರ್‌ಗಳಲ್ಲಿ",
+ out:"ಸಿನಿಮಾ ಬಂದಾಯಿತು! ಟಿಕೆಟ್ ತೆಗೆದುಕೊಂಡು ಹೊರಡಿ.",
+ facts:[["ಭಾರತದಲ್ಲಿ ಬಿಡುಗಡೆ","17 ಡಿಸೆಂ 2026"],["ಅವಧಿ","2 ಗಂ 45 ನಿ"],["ನಿರ್ದೇಶಕರು","ಆಂಥೋನಿ & ಜೋ ರೂಸೋ"],["ಕಥೆಯ ಸಮಯ","Thunderbolts* ನಂತರ 14 ತಿಂಗಳು"],["ಮುಂದಿನದು","Avengers: Secret Wars (ಡಿಸೆಂ 2027)"]],
+ spoil:"ಸ್ಪಾಯ್ಲರ್ ಇಲ್ಲ: ಹಿಂದಿನ ಸಿನಿಮಾಗಳು ಮತ್ತು ಅಧಿಕೃತ ಟ್ರೇಲರ್‌ಗಳಲ್ಲಿ ಈಗಾಗಲೇ ತೋರಿಸಿದ್ದು ಮಾತ್ರ.",
+ uh:"ಮೂರು ವಿಶ್ವಗಳು, ಒಂದೇ ಡಿಕ್ಕಿಯ ದಾರಿ",
+ ul:"ಅಧಿಕೃತ ಕಥಾಸಾರದ ಪ್ರಕಾರ “ಮೂರು ಬೇರೆ ಬೇರೆ ವಿಶ್ವಗಳ” ಹೀರೋಗಳು ಮಾರಕ ಡಿಕ್ಕಿಯ ದಾರಿಯಲ್ಲಿದ್ದಾರೆ. ಒಂದು ವಿಶ್ವವನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ ಅಲ್ಲಿ ಯಾರಿದ್ದಾರೆ ನೋಡಿ, ನಂತರ ಅವುಗಳನ್ನು ಡಿಕ್ಕಿ ಹೊಡೆಸಿ.",
+ crash:"ಡಿಕ್ಕಿ ಹೊಡೆಸಿ", uncrash:"ಬೇರ್ಪಡಿಸಿ",
+ unote:"ಈ ಮೂರು ವಿಶ್ವಗಳ ಹೆಸರನ್ನು Marvel ಅಧಿಕೃತವಾಗಿ ಹೇಳಿಲ್ಲ. ಹಿಂದಿನ ಸಿನಿಮಾಗಳು ಮತ್ತು ಟ್ರೇಲರ್‌ಗಳಿಂದ ಸ್ಪಷ್ಟವಾಗಿ ತಿಳಿಯುವುದು ಇದು.",
+ who:"ಇಲ್ಲಿಂದ ಬಂದವರು",
+ sh:"ಇಲ್ಲಿಯವರೆಗಿನ ಕಥೆ",
+ sl:"Doomsday ಗೆ ನೇರವಾಗಿ ಕರೆದೊಯ್ಯುವ ಒಂಬತ್ತು ನಿಲ್ದಾಣಗಳು. ಪ್ರತಿಯೊಂದನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ ಅಥವಾ ಬಾಣಗಳನ್ನು ಬಳಸಿ.",
+ whyLabel:"ನಾಳೆ ಇದು ಯಾಕೆ ಮುಖ್ಯ:", prev:"ಹಿಂದೆ", next:"ಮುಂದೆ",
+ ch:"ತಿಳಿಯಬೇಕಾದ ಕಲ್ಪನೆಗಳು",
+ cl:"ಕಾರ್ಡ್ ಅನ್ನು ತಿರುಗಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ. ಈ ವಿಷಯಗಳು ನಿಮಗೆ ಮೊದಲೇ ಗೊತ್ತಿದೆ ಎಂದು ಸಿನಿಮಾ ಭಾವಿಸುತ್ತದೆ.",
+ tap:"ತಿರುಗಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ",
+ xh:"ಯಾರು ಯಾರು",
+ xl:"ತಂಡವಾರು ಖಚಿತ ಪಾತ್ರವರ್ಗ. ಯಾರನ್ನಾದರೂ ಟ್ಯಾಪ್ ಮಾಡಿ — ಕೊನೆಯದಾಗಿ ಎಲ್ಲಿ ನೋಡಿದ್ದೆವು, ಯಾಕೆ ಮುಖ್ಯ ಎಂದು ತಿಳಿಯಿರಿ.",
+ search:"ಹೀರೋ ಅಥವಾ ನಟರನ್ನು ಹುಡುಕಿ…", all:"ಎಲ್ಲಾ", shown:"ಪಾತ್ರಗಳು ತೋರಿಸಲಾಗಿದೆ",
+ played:"ನಟ", last:"ಕೊನೆಯದಾಗಿ ಕಂಡದ್ದು", know:"ತಿಳಿಯಬೇಕಾದ್ದು", close:"ಮುಚ್ಚಿ",
+ wh:"ನಿಮ್ಮ ಕ್ಯಾಚ್-ಅಪ್ ವೀಕ್ಷಣಾ ಪಟ್ಟಿ",
+ wlede:"ಇವತ್ತು ರಾತ್ರಿ ಎಲ್ಲಾ ನೋಡಲು ಸಮಯವಿಲ್ಲವೇ? ಮೊದಲು ಕಡ್ಡಾಯವಾದವುಗಳಿಂದ ಶುರುಮಾಡಿ. ನಿಮ್ಮ ಟಿಕ್‌ಗಳು ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಯುತ್ತವೆ.",
+ must:"ಕಡ್ಡಾಯವಾಗಿ ನೋಡಿ", nice:"ನೋಡಿದರೆ ಒಳ್ಳೆಯದು", prog:"ನೋಡಿದ್ದು",
+ qh:"ನೀವು Doomsday ಗೆ ರೆಡಿನಾ?",
+ ql:"ಹತ್ತು ಚಿಕ್ಕ ಪ್ರಶ್ನೆಗಳು. 8 ಕ್ಕಿಂತ ಹೆಚ್ಚು ಬಂದರೆ ಥಿಯೇಟರ್‌ಗೆ ಹೋಗಲು ಅನುಮತಿ!",
+ q:"ಪ್ರಶ್ನೆ", score:"ಅಂಕ", nextQ:"ಮುಂದಿನ ಪ್ರಶ್ನೆ", seeScore:"ನನ್ನ ಅಂಕ ನೋಡಿ", again:"ಮತ್ತೆ ಆಡಿ",
+ res:["ವೀಕ್ಷಣಾ ಪಟ್ಟಿಗೆ ಹಿಂದಿರುಗಿ, ಸೈನಿಕ!","ಪರವಾಗಿಲ್ಲ. ಪಾತ್ರಗಳ ಕಾರ್ಡ್‌ಗಳನ್ನು ಇನ್ನೊಮ್ಮೆ ಓದಿ.","Doomsday ಗೆ ಸಂಪೂರ್ಣ ರೆಡಿ. ಲ್ಯಾಟ್ವೇರಿಯಾ ನಿಮಗೆ ಹೆದರುತ್ತದೆ."],
+ th:"ಥಿಯೇಟರ್ ಸಲಹೆಗಳು",
+ tips:[["2:45","ಇದು ದೊಡ್ಡ ಸಿನಿಮಾ. ಲೈಟ್ ಆಫ್ ಆಗುವ ಮೊದಲೇ ಸ್ನ್ಯಾಕ್ಸ್ ಮತ್ತು ಬ್ರೇಕ್ ಪ್ಲಾನ್ ಮಾಡಿ."],["ಕೂತಿರಿ","Marvel ಸಂಪ್ರದಾಯ: ಕ್ರೆಡಿಟ್ಸ್ ಸಂಪೂರ್ಣ ಮುಗಿಯುವವರೆಗೂ ಕುಳಿತಿರಿ."],["ಶ್ಶ್!","ಸ್ಪಾಯ್ಲರ್ ಒಪ್ಪಂದ: ಎಲ್ಲರೂ ನೋಡುವವರೆಗೆ ಗ್ರೂಪ್ ಚಾಟ್‌ನಲ್ಲಿ ದೃಶ್ಯಗಳನ್ನು ಹಾಕಬೇಡಿ."],["IMAX","ಬೇಗ ಬುಕ್ ಮಾಡಿ. ಮೊದಲ ದಿನದ ದೊಡ್ಡ ಪರದೆ ಮತ್ತು IMAX ಶೋಗಳು ಬೇಗ ತುಂಬುತ್ತವೆ."]],
+ foot:"ಸ್ನೇಹಿತರಿಗಾಗಿ ಅಭಿಮಾನಿ ನಿರ್ಮಿತ ಮಾರ್ಗದರ್ಶಿ. ಮಾರಾಟಕ್ಕಾಗಲೀ ವಾಣಿಜ್ಯ ಬಳಕೆಗಾಗಲೀ ಅಲ್ಲ. Marvel Studios ಅಥವಾ Disney ಜೊತೆ ಯಾವುದೇ ಸಂಬಂಧವಿಲ್ಲ; ಎಲ್ಲಾ ಪಾತ್ರಗಳು ಮತ್ತು ಹೆಸರುಗಳು ಅವುಗಳ ಮಾಲೀಕರಿಗೆ ಸೇರಿವೆ."
+},
+te:{
+ nav:["విశ్వాలు","ఇప్పటివరకు కథ","కాన్సెప్ట్‌లు","పాత్రలు","వాచ్‌లిస్ట్","క్విజ్","చిట్కాలు"],
+ kicker:"ఇండియా రిలీజ్ కోసం ఫ్యాన్ బ్రీఫింగ్",
+ h1a:"చూసే ముందు తెలుసుకోండి",
+ sub:"ప్రతి హీరో, విలన్, మల్టీవర్స్ విషయాలు — పది నిమిషాల్లో సరదాగా. థియేటర్‌లో ఎవరూ “ఇతను ఎవరు?” అని అడగాల్సిన పని లేదు.",
+ cd:["రోజులు","గంటలు","నిమిషాలు","సెకన్లు"],
+ when:"గురువారం, 17 డిసెంబర్ 2026 నుండి భారతీయ థియేటర్లలో",
+ out:"సినిమా వచ్చేసింది! టికెట్లు తీసుకుని వెళ్ళండి.",
+ facts:[["ఇండియాలో రిలీజ్","17 డిసెం 2026"],["నిడివి","2 గం 45 ని"],["దర్శకులు","ఆంథోనీ & జో రుస్సో"],["కథ జరిగే సమయం","Thunderbolts* తర్వాత 14 నెలలు"],["తర్వాతది","Avengers: Secret Wars (డిసెం 2027)"]],
+ spoil:"స్పాయిలర్లు లేవు: గత సినిమాలు, అధికారిక ట్రైలర్లలో ఇప్పటికే చూపించినవే.",
+ uh:"మూడు విశ్వాలు, ఒకే ఢీకొనే దారి",
+ ul:"అధికారిక సినాప్సిస్ ప్రకారం “మూడు వేర్వేరు విశ్వాల” హీరోలు ప్రాణాంతకమైన ఢీ దారిలో ఉన్నారు. ఒక విశ్వాన్ని ట్యాప్ చేసి అక్కడ ఎవరున్నారో చూడండి, తర్వాత వాటిని ఢీకొట్టించండి.",
+ crash:"ఢీకొట్టించండి", uncrash:"విడదీయండి",
+ unote:"ఈ మూడు విశ్వాల పేర్లను Marvel అధికారికంగా చెప్పలేదు. గత సినిమాలు, ట్రైలర్ల నుండి స్పష్టంగా అర్థమయ్యేది ఇదే.",
+ who:"ఇక్కడి నుండి వచ్చినవారు",
+ sh:"ఇప్పటివరకు కథ",
+ sl:"నేరుగా Doomsday కి తీసుకెళ్ళే తొమ్మిది మజిలీలు. ఒక్కొక్కటి ట్యాప్ చేయండి లేదా బాణాలు వాడండి.",
+ whyLabel:"రేపు ఇది ఎందుకు ముఖ్యం:", prev:"వెనక్కి", next:"ముందుకు",
+ ch:"తెలుసుకోవాల్సిన కాన్సెప్ట్‌లు",
+ cl:"కార్డ్‌ను తిప్పడానికి ట్యాప్ చేయండి. ఇవి మీకు ముందే తెలుసని సినిమా అనుకుంటుంది.",
+ tap:"తిప్పడానికి ట్యాప్ చేయండి",
+ xh:"ఎవరు ఎవరు",
+ xl:"టీమ్‌ల వారీగా ఖరారైన తారాగణం. ఎవరినైనా ట్యాప్ చేయండి — చివరిసారి ఎక్కడ చూశాం, ఎందుకు ముఖ్యం.",
+ search:"హీరో లేదా నటుడిని వెతకండి…", all:"అన్నీ", shown:"పాత్రలు చూపబడ్డాయి",
+ played:"నటుడు", last:"చివరిసారి కనిపించింది", know:"తెలుసుకోవాల్సింది", close:"మూసివేయి",
+ wh:"మీ క్యాచ్-అప్ వాచ్‌లిస్ట్",
+ wlede:"ఈ రాత్రి అన్నీ చూసే టైమ్ లేదా? తప్పనిసరి వాటితో మొదలుపెట్టండి. మీ టిక్‌లు ఈ డివైస్‌లో సేవ్ అవుతాయి.",
+ must:"తప్పక చూడండి", nice:"చూస్తే మంచిది", prog:"చూశారు",
+ qh:"మీరు Doomsday కి రెడీనా?",
+ ql:"పది చిన్న ప్రశ్నలు. 8 దాటితే థియేటర్‌కి వెళ్ళడానికి క్లియరెన్స్!",
+ q:"ప్రశ్న", score:"స్కోర్", nextQ:"తర్వాతి ప్రశ్న", seeScore:"నా స్కోర్ చూడు", again:"మళ్ళీ ఆడండి",
+ res:["వాచ్‌లిస్ట్‌కి తిరిగి వెళ్ళండి, సైనికుడా!","పర్వాలేదు. పాత్రల కార్డులు మళ్ళీ ఒకసారి చదవండి.","Doomsday కి పూర్తిగా రెడీ. లాట్వేరియా మీకు భయపడుతుంది."],
+ th:"థియేటర్ చిట్కాలు",
+ tips:[["2:45","ఇది పెద్ద సినిమా. లైట్లు ఆరేలోపే స్నాక్స్, బ్రేక్ ప్లాన్ చేసుకోండి."],["ఉండండి","Marvel సంప్రదాయం: క్రెడిట్స్ పూర్తిగా అయ్యేవరకు కూర్చోండి."],["ష్!","స్పాయిలర్ ఒప్పందం: అందరూ చూసేవరకు గ్రూప్ చాట్‌లో సీన్లు పెట్టొద్దు."],["IMAX","త్వరగా బుక్ చేయండి. మొదటి రోజు పెద్ద స్క్రీన్, IMAX షోలు త్వరగా నిండిపోతాయి."]],
+ foot:"స్నేహితుల కోసం ఫ్యాన్ తయారుచేసిన గైడ్. అమ్మకానికి లేదా వాణిజ్య ఉపయోగానికి కాదు. Marvel Studios లేదా Disney తో ఎలాంటి సంబంధం లేదు; అన్ని పాత్రలు, పేర్లు వాటి యజమానులకే చెందుతాయి."
+}};
+
+/* ---------- universes ---------- */
+const WORLDS=[
+{k:"o1",n:{en:"Earth-616",kn:"ಅರ್ಥ್-616",te:"ఎర్త్-616"},s:{en:"the main MCU",kn:"ಮುಖ್ಯ MCU",te:"ప్రధాన MCU"},
+ d:{en:"The universe we have followed since Iron Man (2008). Thanos was beaten here, and it is now crowded with rival teams calling themselves Avengers.",
+    kn:"Iron Man (2008) ನಿಂದ ನಾವು ನೋಡುತ್ತಿರುವ ವಿಶ್ವ. ಥಾನೋಸ್ ಸೋತದ್ದು ಇಲ್ಲೇ. ಈಗ ತಮ್ಮನ್ನು Avengers ಎಂದು ಕರೆದುಕೊಳ್ಳುವ ಪ್ರತಿಸ್ಪರ್ಧಿ ತಂಡಗಳಿಂದ ತುಂಬಿದೆ.",
+    te:"Iron Man (2008) నుండి మనం చూస్తున్న విశ్వం. థానోస్ ఓడిపోయింది ఇక్కడే. ఇప్పుడు తమను Avengers అని పిలుచుకునే పోటీ టీమ్‌లతో నిండిపోయింది."},
+ t:["avengers","asgard","new","wakanda"]},
+{k:"o2",n:{en:"Earth-828",kn:"ಅರ್ಥ್-828",te:"ఎర్త్-828"},s:{en:"the Fantastic Four’s world",kn:"ಫೆಂಟಾಸ್ಟಿಕ್ ಫೋರ್ ಲೋಕ",te:"ఫెంటాస్టిక్ ఫోర్ ప్రపంచం"},
+ d:{en:"A retro-futuristic, 1960s-style Earth from The Fantastic Four: First Steps. The Four are its only superheroes, and they just saved it from Galactus.",
+    kn:"The Fantastic Four: First Steps ನಲ್ಲಿನ 1960ರ ಶೈಲಿಯ ರೆಟ್ರೋ-ಫ್ಯೂಚರಿಸ್ಟಿಕ್ ಭೂಮಿ. ಅಲ್ಲಿನ ಏಕೈಕ ಸೂಪರ್‌ಹೀರೋಗಳು ಈ ನಾಲ್ವರು; ಗ್ಯಾಲಕ್ಟಸ್‌ನಿಂದ ಅದನ್ನು ಈಗಷ್ಟೇ ಉಳಿಸಿದ್ದಾರೆ.",
+    te:"The Fantastic Four: First Steps లోని 1960ల స్టైల్ రెట్రో-ఫ్యూచరిస్టిక్ భూమి. అక్కడి ఏకైక సూపర్‌హీరోలు ఈ నలుగురే; గెలాక్టస్ నుండి దాన్ని ఇప్పుడే కాపాడారు."},
+ t:["ff"]},
+{k:"o3",n:{en:"The X-Men’s world",kn:"ಎಕ್ಸ್-ಮೆನ್ ಲೋಕ",te:"ఎక్స్-మెన్ ప్రపంచం"},s:{en:"from the 2000s films",kn:"2000ರ ಸಿನಿಮಾಗಳಿಂದ",te:"2000ల సినిమాల నుండి"},
+ d:{en:"The universe of the original X-Men movies (2000–2014), with the same actors returning. Deadpool & Wolverine proved this world is real, and in trouble.",
+    kn:"ಮೂಲ X-Men ಸಿನಿಮಾಗಳ (2000–2014) ವಿಶ್ವ; ಅದೇ ನಟರು ಮರಳಿ ಬರುತ್ತಿದ್ದಾರೆ. ಈ ಲೋಕ ನಿಜ ಮತ್ತು ಅಪಾಯದಲ್ಲಿದೆ ಎಂದು Deadpool & Wolverine ತೋರಿಸಿತು.",
+    te:"అసలు X-Men సినిమాల (2000–2014) విశ్వం; అదే నటులు తిరిగి వస్తున్నారు. ఈ ప్రపంచం నిజమే, ప్రమాదంలో ఉంది అని Deadpool & Wolverine చూపించింది."},
+ t:["xmen"]}];
+
+/* ---------- timeline ---------- */
+const TL=[
+{y:"2019",f:"Avengers: Endgame",
+ d:{en:"Thanos is defeated. Tony Stark dies saving everyone. Steve Rogers travels back in time to live his life with Peggy Carter, and hands his shield to Sam Wilson.",
+    kn:"ಥಾನೋಸ್ ಸೋಲುತ್ತಾನೆ. ಎಲ್ಲರನ್ನೂ ಉಳಿಸಲು ಟೋನಿ ಸ್ಟಾರ್ಕ್ ಪ್ರಾಣ ಕೊಡುತ್ತಾನೆ. ಸ್ಟೀವ್ ರೋಜರ್ಸ್ ಹಿಂದಿನ ಕಾಲಕ್ಕೆ ಹೋಗಿ ಪೆಗ್ಗಿ ಕಾರ್ಟರ್ ಜೊತೆ ಬದುಕುತ್ತಾನೆ, ತನ್ನ ಶೀಲ್ಡ್ ಅನ್ನು ಸ್ಯಾಮ್ ವಿಲ್ಸನ್‌ಗೆ ಕೊಡುತ್ತಾನೆ.",
+    te:"థానోస్ ఓడిపోతాడు. అందరినీ కాపాడటానికి టోనీ స్టార్క్ ప్రాణం ఇస్తాడు. స్టీవ్ రోజర్స్ గతంలోకి వెళ్ళి పెగ్గీ కార్టర్‌తో జీవిస్తాడు, తన షీల్డ్‌ను సామ్ విల్సన్‌కి ఇస్తాడు."},
+ w:{en:"Robert Downey Jr. and Chris Evans are both back tomorrow, but not in the way you remember.",
+    kn:"ರಾಬರ್ಟ್ ಡೌನಿ ಜೂ. ಮತ್ತು ಕ್ರಿಸ್ ಇವಾನ್ಸ್ ಇಬ್ಬರೂ ನಾಳೆ ಮರಳುತ್ತಿದ್ದಾರೆ — ಆದರೆ ನೀವು ನೆನಪಿಟ್ಟ ರೀತಿಯಲ್ಲಿ ಅಲ್ಲ.",
+    te:"రాబర్ట్ డౌనీ జూ., క్రిస్ ఎవాన్స్ ఇద్దరూ రేపు తిరిగి వస్తున్నారు — కానీ మీకు గుర్తున్న విధంగా కాదు."}},
+{y:"2021–23",f:"Loki (Seasons 1 & 2)",
+ d:{en:"The TVA guarded one ‘Sacred Timeline’. After He Who Remains is killed, reality branches into a multiverse. Loki takes a throne at the End of Time to hold every timeline together.",
+    kn:"TVA ಒಂದೇ ‘ಪವಿತ್ರ ಟೈಮ್‌ಲೈನ್’ ಅನ್ನು ಕಾಯುತ್ತಿತ್ತು. ‘ಹಿ ಹೂ ರಿಮೇನ್ಸ್’ ಸತ್ತ ನಂತರ ವಾಸ್ತವ ಅನೇಕ ವಿಶ್ವಗಳಾಗಿ ಕವಲೊಡೆಯುತ್ತದೆ. ಎಲ್ಲಾ ಟೈಮ್‌ಲೈನ್‌ಗಳನ್ನು ಒಟ್ಟಿಗೆ ಹಿಡಿಯಲು ಲೋಕಿ ಸಮಯದ ಅಂತ್ಯದಲ್ಲಿ ಸಿಂಹಾಸನ ಏರುತ್ತಾನೆ.",
+    te:"TVA ఒకే ‘పవిత్ర టైమ్‌లైన్’ ని కాపాడేది. ‘హి హూ రిమైన్స్’ చనిపోయాక వాస్తవం అనేక విశ్వాలుగా చీలిపోతుంది. అన్ని టైమ్‌లైన్‌లను కలిపి పట్టుకోవడానికి లోకీ కాలం చివరలో సింహాసనం ఎక్కుతాడు."},
+ w:{en:"This is why many universes exist now, and why they can crash into each other.",
+    kn:"ಈಗ ಇಷ್ಟು ವಿಶ್ವಗಳು ಇರುವುದಕ್ಕೆ ಮತ್ತು ಅವು ಒಂದಕ್ಕೊಂದು ಡಿಕ್ಕಿ ಹೊಡೆಯಬಹುದಾದ್ದಕ್ಕೆ ಇದೇ ಕಾರಣ.",
+    te:"ఇప్పుడు ఇన్ని విశ్వాలు ఉండటానికి, అవి ఒకదానికొకటి ఢీకొనడానికి కారణం ఇదే."}},
+{y:"2022",f:"Doctor Strange in the Multiverse of Madness",
+ d:{en:"Introduces ‘incursions’: when two universes collide, both can be wiped out. We also meet a variant Professor X, played by Patrick Stewart.",
+    kn:"‘ಇನ್‌ಕರ್ಷನ್’ ಪರಿಚಯ: ಎರಡು ವಿಶ್ವಗಳು ಡಿಕ್ಕಿ ಹೊಡೆದಾಗ ಎರಡೂ ನಾಶವಾಗಬಹುದು. ಪ್ಯಾಟ್ರಿಕ್ ಸ್ಟೀವರ್ಟ್ ನಟಿಸಿದ ಇನ್ನೊಂದು ಆವೃತ್ತಿಯ ಪ್ರೊಫೆಸರ್ X ಕೂಡ ಕಾಣಿಸುತ್ತಾರೆ.",
+    te:"‘ఇన్‌కర్షన్’ పరిచయం: రెండు విశ్వాలు ఢీకొన్నప్పుడు రెండూ నాశనం కావచ్చు. పాట్రిక్ స్టీవర్ట్ నటించిన మరో వెర్షన్ ప్రొఫెసర్ X కూడా కనిపిస్తారు."},
+ w:{en:"Incursions are the big threat hanging over Doomsday.",
+    kn:"Doomsday ಮೇಲೆ ತೂಗುತ್ತಿರುವ ದೊಡ್ಡ ಅಪಾಯವೇ ಇನ್‌ಕರ್ಷನ್.",
+    te:"Doomsday పై వేలాడుతున్న పెద్ద ప్రమాదం ఇన్‌కర్షన్లే."}},
+{y:"2022",f:"Black Panther: Wakanda Forever",
+ d:{en:"Shuri becomes the new Black Panther. We meet Namor and his hidden underwater kingdom, Talokan. M’Baku stands with Wakanda.",
+    kn:"ಶೂರಿ ಹೊಸ ಬ್ಲ್ಯಾಕ್ ಪ್ಯಾಂಥರ್ ಆಗುತ್ತಾಳೆ. ನಮೋರ್ ಮತ್ತು ಅವನ ರಹಸ್ಯ ಸಮುದ್ರದಡಿಯ ರಾಜ್ಯ ತಲೋಕಾನ್ ಪರಿಚಯ. ಎಂ’ಬಾಕು ವಕಾಂಡ ಜೊತೆ ನಿಲ್ಲುತ್ತಾನೆ.",
+    te:"షూరి కొత్త బ్లాక్ పాంథర్ అవుతుంది. నమోర్, అతని రహస్య సముద్రగర్భ రాజ్యం తలోకాన్ పరిచయం. ఎం’బాకు వకాండాతో నిలుస్తాడు."},
+ w:{en:"Wakanda and Talokan bring two super-powered nations into the fight.",
+    kn:"ವಕಾಂಡ ಮತ್ತು ತಲೋಕಾನ್ — ಎರಡು ಶಕ್ತಿಶಾಲಿ ರಾಷ್ಟ್ರಗಳು ಹೋರಾಟಕ್ಕೆ ಬರುತ್ತವೆ.",
+    te:"వకాండా, తలోకాన్ — రెండు శక్తివంతమైన దేశాలు పోరాటంలోకి వస్తాయి."}},
+{y:"2022",f:"Thor: Love and Thunder",
+ d:{en:"Thor adopts Love, the daughter of Gorr, and becomes a dad. He’s calmer now, but still the strongest Avenger.",
+    kn:"ಗೋರ್‌ನ ಮಗಳು ಲವ್ ಅನ್ನು ಥಾರ್ ದತ್ತು ತೆಗೆದುಕೊಂಡು ಅಪ್ಪನಾಗುತ್ತಾನೆ. ಈಗ ಶಾಂತನಾಗಿದ್ದಾನೆ, ಆದರೂ ಅತ್ಯಂತ ಬಲಿಷ್ಠ Avenger.",
+    te:"గోర్ కూతురు లవ్‌ను థోర్ దత్తత తీసుకుని నాన్న అవుతాడు. ఇప్పుడు ప్రశాంతంగా ఉన్నాడు, అయినా అత్యంత బలమైన Avenger."},
+ w:{en:"The trailers put Thor right in the path of Doctor Doom.",
+    kn:"ಟ್ರೇಲರ್‌ಗಳಲ್ಲಿ ಥಾರ್ ನೇರವಾಗಿ ಡಾಕ್ಟರ್ ಡೂಮ್ ಎದುರು ನಿಲ್ಲುತ್ತಾನೆ.",
+    te:"ట్రైలర్లలో థోర్ నేరుగా డాక్టర్ డూమ్ ఎదురుగా నిలుస్తాడు."}},
+{y:"2024",f:"Deadpool & Wolverine",
+ d:{en:"Shows that the old X-Men movie universe is real, and dying. Gambit, played by Channing Tatum, fights alongside forgotten heroes in the Void.",
+    kn:"ಹಳೆಯ X-Men ಸಿನಿಮಾಗಳ ವಿಶ್ವ ನಿಜ ಮತ್ತು ಸಾಯುತ್ತಿದೆ ಎಂದು ತೋರಿಸುತ್ತದೆ. ಚಾನಿಂಗ್ ಟೇಟಮ್ ನಟಿಸಿದ ಗ್ಯಾಂಬಿಟ್, ‘ವಾಯ್ಡ್’ ನಲ್ಲಿ ಮರೆತುಹೋದ ಹೀರೋಗಳ ಜೊತೆ ಹೋರಾಡುತ್ತಾನೆ.",
+    te:"పాత X-Men సినిమాల విశ్వం నిజమే, చనిపోతోంది అని చూపిస్తుంది. చానింగ్ టేటమ్ నటించిన గాంబిట్, ‘వాయిడ్’ లో మరచిపోయిన హీరోలతో కలిసి పోరాడతాడు."},
+ w:{en:"Heroes from other universes can cross into the MCU.",
+    kn:"ಬೇರೆ ವಿಶ್ವಗಳ ಹೀರೋಗಳು MCU ಗೆ ದಾಟಿ ಬರಬಹುದು.",
+    te:"ఇతర విశ్వాల హీరోలు MCU లోకి దాటి రాగలరు."}},
+{y:"Feb 2025",f:"Captain America: Brave New World",
+ d:{en:"Sam Wilson fully becomes Captain America and promises to rebuild the Avengers. Adamantium, the unbreakable metal, is found on Celestial Island.",
+    kn:"ಸ್ಯಾಮ್ ವಿಲ್ಸನ್ ಸಂಪೂರ್ಣವಾಗಿ ಕ್ಯಾಪ್ಟನ್ ಅಮೆರಿಕಾ ಆಗಿ Avengers ಅನ್ನು ಮರುಕಟ್ಟುವ ಭರವಸೆ ನೀಡುತ್ತಾನೆ. ಮುರಿಯಲಾಗದ ಲೋಹ ಅಡಮ್ಯಾಂಟಿಯಮ್ ಸೆಲೆಸ್ಟಿಯಲ್ ದ್ವೀಪದಲ್ಲಿ ಸಿಗುತ್ತದೆ.",
+    te:"సామ్ విల్సన్ పూర్తిగా కెప్టెన్ అమెరికాగా మారి Avengers ని మళ్ళీ నిర్మిస్తానని మాటిస్తాడు. విరగని లోహం అడమాంటియం సెలెస్టియల్ ఐలాండ్‌లో దొరుకుతుంది."},
+ w:{en:"Sam is building his own Avengers. Hold that thought for the next stop.",
+    kn:"ಸ್ಯಾಮ್ ತನ್ನದೇ Avengers ಕಟ್ಟುತ್ತಿದ್ದಾನೆ. ಮುಂದಿನ ನಿಲ್ದಾಣಕ್ಕೆ ಇದನ್ನು ನೆನಪಿಡಿ.",
+    te:"సామ్ తన సొంత Avengers ని నిర్మిస్తున్నాడు. తర్వాతి మజిలీ కోసం ఇది గుర్తుంచుకోండి."}},
+{y:"May 2025",f:"Thunderbolts*",
+ d:{en:"Yelena, Bucky, Red Guardian, John Walker and Ghost save New York from the Void, the dark side of a hero called Sentry (Bob). Valentina brands them ‘The New Avengers’. The end-credits scene jumps 14 months ahead: a Fantastic Four ship arrives.",
+    kn:"ಯೆಲೆನಾ, ಬಕಿ, ರೆಡ್ ಗಾರ್ಡಿಯನ್, ಜಾನ್ ವಾಕರ್ ಮತ್ತು ಘೋಸ್ಟ್ — ಸೆಂಟ್ರಿ (ಬಾಬ್) ಎಂಬ ಹೀರೋನ ಕತ್ತಲ ಮುಖ ‘ವಾಯ್ಡ್’ ನಿಂದ ನ್ಯೂಯಾರ್ಕ್ ಉಳಿಸುತ್ತಾರೆ. ವ್ಯಾಲೆಂಟಿನಾ ಅವರನ್ನು ‘ದಿ ನ್ಯೂ ಅವೆಂಜರ್ಸ್’ ಎಂದು ಘೋಷಿಸುತ್ತಾಳೆ. ಕೊನೆಯ ದೃಶ್ಯ 14 ತಿಂಗಳು ಮುಂದೆ ಹೋಗುತ್ತದೆ: ಫೆಂಟಾಸ್ಟಿಕ್ ಫೋರ್ ಹಡಗು ಬರುತ್ತದೆ.",
+    te:"యెలెనా, బకీ, రెడ్ గార్డియన్, జాన్ వాకర్, ఘోస్ట్ — సెంట్రీ (బాబ్) అనే హీరో చీకటి కోణం ‘వాయిడ్’ నుండి న్యూయార్క్‌ను కాపాడతారు. వాలెంటినా వారిని ‘ది న్యూ అవెంజర్స్’ అని ప్రకటిస్తుంది. చివరి సీన్ 14 నెలలు ముందుకు వెళ్తుంది: ఫెంటాస్టిక్ ఫోర్ ఓడ వస్తుంది."},
+ w:{en:"Doomsday picks up exactly 14 months after this film. Two teams now claim the Avengers name.",
+    kn:"ಈ ಸಿನಿಮಾದ ಸರಿಯಾಗಿ 14 ತಿಂಗಳ ನಂತರ Doomsday ಶುರುವಾಗುತ್ತದೆ. ಈಗ ಎರಡು ತಂಡಗಳು Avengers ಹೆಸರು ತಮ್ಮದೆನ್ನುತ್ತಿವೆ.",
+    te:"ఈ సినిమా తర్వాత సరిగ్గా 14 నెలలకు Doomsday మొదలవుతుంది. ఇప్పుడు రెండు టీమ్‌లు Avengers పేరు తమదే అంటున్నాయి."}},
+{y:"Jul 2025",f:"The Fantastic Four: First Steps",
+ d:{en:"On Earth-828, Reed, Sue, Johnny and Ben stop Galactus. Sue gives birth to Franklin, a baby with mysterious cosmic power. In the mid-credits scene, Doctor Doom visits baby Franklin.",
+    kn:"ಅರ್ಥ್-828 ರಲ್ಲಿ ರೀಡ್, ಸೂ, ಜಾನಿ ಮತ್ತು ಬೆನ್ ಗ್ಯಾಲಕ್ಟಸ್‌ನನ್ನು ತಡೆಯುತ್ತಾರೆ. ಸೂ, ನಿಗೂಢ ಬ್ರಹ್ಮಾಂಡ ಶಕ್ತಿಯುಳ್ಳ ಮಗು ಫ್ರಾಂಕ್ಲಿನ್‌ಗೆ ಜನ್ಮ ನೀಡುತ್ತಾಳೆ. ಮಧ್ಯ-ಕ್ರೆಡಿಟ್ ದೃಶ್ಯದಲ್ಲಿ ಡಾಕ್ಟರ್ ಡೂಮ್ ಮಗು ಫ್ರಾಂಕ್ಲಿನ್ ಬಳಿ ಬರುತ್ತಾನೆ.",
+    te:"ఎర్త్-828 లో రీడ్, సూ, జానీ, బెన్ గెలాక్టస్‌ను ఆపుతారు. సూ, రహస్యమైన విశ్వశక్తి ఉన్న బిడ్డ ఫ్రాంక్లిన్‌కి జన్మనిస్తుంది. మిడ్-క్రెడిట్స్ సీన్‌లో డాక్టర్ డూమ్ బిడ్డ ఫ్రాంక్లిన్ దగ్గరికి వస్తాడు."},
+ w:{en:"Doom has his eye on the Fantastic Four’s family. Remember that baby.",
+    kn:"ಡೂಮ್‌ನ ಕಣ್ಣು ಫೆಂಟಾಸ್ಟಿಕ್ ಫೋರ್ ಕುಟುಂಬದ ಮೇಲಿದೆ. ಆ ಮಗುವನ್ನು ನೆನಪಿಡಿ.",
+    te:"డూమ్ కన్ను ఫెంటాస్టిక్ ఫోర్ కుటుంబంపై ఉంది. ఆ బిడ్డను గుర్తుంచుకోండి."}}];
+
+/* ---------- concepts ---------- */
+const CON=[
+{i:"∞",t:{en:"Multiverse",kn:"ಮಲ್ಟಿವರ್ಸ್",te:"మల్టీవర్స్"},
+ b:{en:"Endless parallel universes, each with its own versions of people. The main MCU is Earth-616. Same person, different universe? That’s a ‘variant’.",
+    kn:"ಅಂತ್ಯವಿಲ್ಲದ ಸಮಾನಾಂತರ ವಿಶ್ವಗಳು, ಪ್ರತಿಯೊಂದರಲ್ಲೂ ಜನರ ಬೇರೆ ಆವೃತ್ತಿಗಳು. ಮುಖ್ಯ MCU ಅರ್ಥ್-616. ಒಬ್ಬನೇ ವ್ಯಕ್ತಿ, ಬೇರೆ ವಿಶ್ವ? ಅದನ್ನು ‘ವೇರಿಯಂಟ್’ ಎನ್ನುತ್ತಾರೆ.",
+    te:"అంతులేని సమాంతర విశ్వాలు, ప్రతిదానిలో మనుషుల వేర్వేరు వెర్షన్లు. ప్రధాన MCU ఎర్త్-616. ఒకే వ్యక్తి, వేరే విశ్వం? దాన్ని ‘వేరియంట్’ అంటారు."}},
+{i:"✕",t:{en:"Incursion",kn:"ಇನ್‌ಕರ್ಷನ್",te:"ఇన్‌కర్షన్"},
+ b:{en:"When two universes crash into each other. One or both get destroyed. Thanos wiped out half of life; this wipes out whole realities.",
+    kn:"ಎರಡು ವಿಶ್ವಗಳು ಒಂದಕ್ಕೊಂದು ಡಿಕ್ಕಿ ಹೊಡೆಯುವುದು. ಒಂದು ಅಥವಾ ಎರಡೂ ನಾಶ. ಥಾನೋಸ್ ಅರ್ಧ ಜೀವವನ್ನು ಅಳಿಸಿದ; ಇದು ಇಡೀ ವಾಸ್ತವಗಳನ್ನೇ ಅಳಿಸುತ್ತದೆ.",
+    te:"రెండు విశ్వాలు ఒకదానికొకటి ఢీకొనడం. ఒకటి లేదా రెండూ నాశనం. థానోస్ సగం జీవాన్ని తుడిచేశాడు; ఇది మొత్తం వాస్తవాలనే తుడిచేస్తుంది."}},
+{i:"D",t:{en:"Doctor Doom",kn:"ಡಾಕ್ಟರ್ ಡೂಮ್",te:"డాక్టర్ డూమ్"},
+ b:{en:"Victor Von Doom: genius scientist, master sorcerer and ruler of his own country, Latveria. Iron mask, green cloak, huge ego. The Fantastic Four’s greatest enemy, and he believes only he can save reality.",
+    kn:"ವಿಕ್ಟರ್ ವಾನ್ ಡೂಮ್: ಪ್ರತಿಭಾವಂತ ವಿಜ್ಞಾನಿ, ಮಹಾ ಮಾಂತ್ರಿಕ, ತನ್ನದೇ ದೇಶ ಲ್ಯಾಟ್ವೇರಿಯಾದ ಆಡಳಿತಗಾರ. ಕಬ್ಬಿಣದ ಮುಖವಾಡ, ಹಸಿರು ಮೇಲಂಗಿ, ದೊಡ್ಡ ಅಹಂ. ಫೆಂಟಾಸ್ಟಿಕ್ ಫೋರ್‌ನ ದೊಡ್ಡ ಶತ್ರು; ವಾಸ್ತವವನ್ನು ತಾನೊಬ್ಬನೇ ಉಳಿಸಬಲ್ಲೆ ಎಂದು ನಂಬುತ್ತಾನೆ.",
+    te:"విక్టర్ వాన్ డూమ్: మేధావి శాస్త్రవేత్త, గొప్ప మాంత్రికుడు, తన సొంత దేశం లాట్వేరియా పాలకుడు. ఇనుప ముసుగు, ఆకుపచ్చ అంగీ, పెద్ద అహం. ఫెంటాస్టిక్ ఫోర్ అతిపెద్ద శత్రువు; వాస్తవాన్ని తానొక్కడే కాపాడగలనని నమ్ముతాడు."}},
+{i:"RDJ",t:{en:"Same face, new man",kn:"ಅದೇ ಮುಖ, ಹೊಸ ವ್ಯಕ್ತಿ",te:"అదే ముఖం, కొత్త వ్యక్తి"},
+ b:{en:"Robert Downey Jr. plays Doom, not Tony Stark. Tony died in Endgame. Don’t walk in assuming Doom is ‘evil Tony’; let the movie explain.",
+    kn:"ರಾಬರ್ಟ್ ಡೌನಿ ಜೂ. ಡೂಮ್ ಪಾತ್ರ ಮಾಡುತ್ತಿದ್ದಾರೆ, ಟೋನಿ ಸ್ಟಾರ್ಕ್ ಅಲ್ಲ. ಟೋನಿ Endgame ನಲ್ಲಿ ಸತ್ತ. ಡೂಮ್ ಅಂದರೆ ‘ಕೆಟ್ಟ ಟೋನಿ’ ಎಂದು ಊಹಿಸಬೇಡಿ; ಸಿನಿಮಾವೇ ವಿವರಿಸಲಿ.",
+    te:"రాబర్ట్ డౌనీ జూ. డూమ్‌గా నటిస్తున్నారు, టోనీ స్టార్క్‌గా కాదు. టోనీ Endgame లో చనిపోయాడు. డూమ్ అంటే ‘చెడ్డ టోనీ’ అని ఊహించకండి; సినిమానే వివరిస్తుంది."}},
+{i:"⌛",t:{en:"TVA & the Sacred Timeline",kn:"TVA ಮತ್ತು ಪವಿತ್ರ ಟೈಮ್‌ಲೈನ್",te:"TVA & పవిత్ర టైమ్‌లైన్"},
+ b:{en:"The Time Variance Authority used to prune every branch of time. Now Loki sits at the End of Time, holding the branching timelines alive like a giant tree.",
+    kn:"ಟೈಮ್ ವೇರಿಯನ್ಸ್ ಅಥಾರಿಟಿ ಸಮಯದ ಪ್ರತಿ ಕವಲನ್ನು ಕತ್ತರಿಸುತ್ತಿತ್ತು. ಈಗ ಲೋಕಿ ಸಮಯದ ಅಂತ್ಯದಲ್ಲಿ ಕುಳಿತು, ಕವಲೊಡೆದ ಟೈಮ್‌ಲೈನ್‌ಗಳನ್ನು ದೊಡ್ಡ ಮರದಂತೆ ಹಿಡಿದಿದ್ದಾನೆ.",
+    te:"టైమ్ వేరియన్స్ అథారిటీ కాలంలోని ప్రతి కొమ్మను కత్తిరించేది. ఇప్పుడు లోకీ కాలం చివరలో కూర్చుని, చీలిన టైమ్‌లైన్‌లను పెద్ద చెట్టులా పట్టుకుని ఉన్నాడు."}},
+{i:"2×",t:{en:"Two Avengers teams",kn:"ಎರಡು Avengers ತಂಡಗಳು",te:"రెండు Avengers టీమ్‌లు"},
+ b:{en:"Sam Wilson is rebuilding the Avengers. Meanwhile Valentina branded Yelena’s crew ‘The New Avengers’. Who are the real Avengers? Expect friction.",
+    kn:"ಸ್ಯಾಮ್ ವಿಲ್ಸನ್ Avengers ಅನ್ನು ಮರುಕಟ್ಟುತ್ತಿದ್ದಾನೆ. ಅದೇ ಸಮಯದಲ್ಲಿ ವ್ಯಾಲೆಂಟಿನಾ ಯೆಲೆನಾಳ ತಂಡವನ್ನು ‘ದಿ ನ್ಯೂ ಅವೆಂಜರ್ಸ್’ ಎಂದಳು. ನಿಜವಾದ Avengers ಯಾರು? ಘರ್ಷಣೆ ನಿರೀಕ್ಷಿಸಿ.",
+    te:"సామ్ విల్సన్ Avengers ని మళ్ళీ నిర్మిస్తున్నాడు. అదే సమయంలో వాలెంటినా యెలెనా టీమ్‌ని ‘ది న్యూ అవెంజర్స్’ అని పిలిచింది. అసలైన Avengers ఎవరు? గొడవలు ఖాయం."}},
+{i:"☀",t:{en:"Sentry & the Void",kn:"ಸೆಂಟ್ರಿ ಮತ್ತು ವಾಯ್ಡ್",te:"సెంట్రీ & వాయిడ్"},
+ b:{en:"Bob has the power of ‘a million exploding suns’. His dark side, the Void, nearly swallowed New York into shadow. Possibly the most powerful person on Earth.",
+    kn:"ಬಾಬ್‌ಗೆ ‘ಹತ್ತು ಲಕ್ಷ ಸ್ಫೋಟಿಸುವ ಸೂರ್ಯರ’ ಶಕ್ತಿ ಇದೆ. ಅವನ ಕತ್ತಲ ಮುಖ ‘ವಾಯ್ಡ್’ ನ್ಯೂಯಾರ್ಕ್ ಅನ್ನು ನೆರಳಲ್ಲಿ ನುಂಗಿಬಿಡುವಂತಿತ್ತು. ಭೂಮಿಯ ಅತ್ಯಂತ ಶಕ್ತಿಶಾಲಿ ವ್ಯಕ್ತಿ ಇರಬಹುದು.",
+    te:"బాబ్‌కి ‘పది లక్షల పేలే సూర్యుల’ శక్తి ఉంది. అతని చీకటి కోణం ‘వాయిడ్’ న్యూయార్క్‌ను నీడలో మింగేసేంత పని చేసింది. భూమిపై అత్యంత శక్తివంతుడు కావచ్చు."}},
+{i:"F",t:{en:"Franklin Richards",kn:"ಫ್ರಾಂಕ್ಲಿನ್ ರಿಚರ್ಡ್ಸ್",te:"ఫ్రాంక్లిన్ రిచర్డ్స్"},
+ b:{en:"Reed and Sue’s baby son. Galactus wanted him for his cosmic power, and Doom showed up to meet him. In the comics, Franklin can create entire universes.",
+    kn:"ರೀಡ್ ಮತ್ತು ಸೂ ಅವರ ಮಗ. ಅವನ ಬ್ರಹ್ಮಾಂಡ ಶಕ್ತಿಗಾಗಿ ಗ್ಯಾಲಕ್ಟಸ್ ಅವನನ್ನು ಬಯಸಿದ; ಡೂಮ್ ಅವನನ್ನು ಭೇಟಿಯಾಗಲು ಬಂದ. ಕಾಮಿಕ್ಸ್‌ನಲ್ಲಿ ಫ್ರಾಂಕ್ಲಿನ್ ಇಡೀ ವಿಶ್ವಗಳನ್ನೇ ಸೃಷ್ಟಿಸಬಲ್ಲ.",
+    te:"రీడ్, సూ ల బిడ్డ. అతని విశ్వశక్తి కోసం గెలాక్టస్ అతన్ని కోరుకున్నాడు; డూమ్ అతన్ని కలవడానికి వచ్చాడు. కామిక్స్‌లో ఫ్రాంక్లిన్ మొత్తం విశ్వాలనే సృష్టించగలడు."}},
+{i:"X",t:{en:"Mutants",kn:"ಮ್ಯೂಟೆಂಟ್‌ಗಳು",te:"మ్యూటెంట్లు"},
+ b:{en:"People born with powers because of the X-gene. Professor X wants peace with humans; Magneto doesn’t trust humans at all. Their old rivalry comes with them.",
+    kn:"X-ಜೀನ್ ಕಾರಣ ಶಕ್ತಿಗಳೊಂದಿಗೆ ಹುಟ್ಟಿದವರು. ಪ್ರೊಫೆಸರ್ X ಮನುಷ್ಯರೊಂದಿಗೆ ಶಾಂತಿ ಬಯಸುತ್ತಾರೆ; ಮ್ಯಾಗ್ನೀಟೋ ಮನುಷ್ಯರನ್ನು ನಂಬುವುದೇ ಇಲ್ಲ. ಅವರ ಹಳೆಯ ವೈರತ್ವವೂ ಜೊತೆಗೆ ಬರುತ್ತದೆ.",
+    te:"X-జీన్ వల్ల శక్తులతో పుట్టినవారు. ప్రొఫెసర్ X మనుషులతో శాంతి కోరుకుంటారు; మాగ్నీటో మనుషులను అస్సలు నమ్మడు. వారి పాత వైరం కూడా వెంట వస్తుంది."}},
+{i:"W",t:{en:"Wakanda & Talokan",kn:"ವಕಾಂಡ ಮತ್ತು ತಲೋಕಾನ್",te:"వకాండా & తలోకాన్"},
+ b:{en:"Two hidden nations powered by vibranium. Wakanda is led by Shuri’s family; Talokan, under the sea, by Namor. They almost went to war, and their truce is fragile.",
+    kn:"ವೈಬ್ರೇನಿಯಮ್‌ನಿಂದ ಶಕ್ತಿ ಪಡೆದ ಎರಡು ರಹಸ್ಯ ರಾಷ್ಟ್ರಗಳು. ವಕಾಂಡವನ್ನು ಶೂರಿಯ ಕುಟುಂಬ, ಸಮುದ್ರದಡಿಯ ತಲೋಕಾನ್ ಅನ್ನು ನಮೋರ್ ಆಳುತ್ತಾರೆ. ಯುದ್ಧದ ಅಂಚಿಗೆ ಹೋಗಿದ್ದರು; ಅವರ ಒಪ್ಪಂದ ದುರ್ಬಲ.",
+    te:"వైబ్రేనియంతో శక్తి పొందిన రెండు రహస్య దేశాలు. వకాండాను షూరి కుటుంబం, సముద్రగర్భ తలోకాన్‌ను నమోర్ పాలిస్తారు. యుద్ధం అంచుకు వెళ్ళారు; వారి ఒప్పందం బలహీనం."}},
+{i:"◆",t:{en:"Adamantium",kn:"ಅಡಮ್ಯಾಂಟಿಯಮ್",te:"అడమాంటియం"},
+ b:{en:"The unbreakable metal of Wolverine’s claws. It was just discovered on Celestial Island in the MCU, and every country wants it.",
+    kn:"ವೊಲ್ವರಿನ್ ಉಗುರುಗಳ ಮುರಿಯಲಾಗದ ಲೋಹ. MCU ನಲ್ಲಿ ಇದು ಈಗಷ್ಟೇ ಸೆಲೆಸ್ಟಿಯಲ್ ದ್ವೀಪದಲ್ಲಿ ಸಿಕ್ಕಿದೆ; ಎಲ್ಲಾ ದೇಶಗಳೂ ಅದನ್ನು ಬಯಸುತ್ತಿವೆ.",
+    te:"వుల్వరిన్ గోళ్ళ విరగని లోహం. MCU లో ఇది ఇప్పుడే సెలెస్టియల్ ఐలాండ్‌లో దొరికింది; ప్రతి దేశం దాన్ని కోరుకుంటోంది."}},
+{i:"II",t:{en:"Secret Wars is next",kn:"ಮುಂದೆ Secret Wars",te:"తర్వాత Secret Wars"},
+ b:{en:"Doomsday is part one; Avengers: Secret Wars follows in December 2027. In the comics, Doom builds a patchwork ‘Battleworld’ from dying universes. That’s comic history, not a spoiler.",
+    kn:"Doomsday ಮೊದಲ ಭಾಗ; Avengers: Secret Wars ಡಿಸೆಂಬರ್ 2027 ರಲ್ಲಿ ಬರುತ್ತದೆ. ಕಾಮಿಕ್ಸ್‌ನಲ್ಲಿ ಡೂಮ್ ಸಾಯುತ್ತಿರುವ ವಿಶ್ವಗಳ ತುಂಡುಗಳಿಂದ ‘ಬ್ಯಾಟಲ್‌ವರ್ಲ್ಡ್’ ಕಟ್ಟುತ್ತಾನೆ. ಇದು ಕಾಮಿಕ್ ಇತಿಹಾಸ, ಸ್ಪಾಯ್ಲರ್ ಅಲ್ಲ.",
+    te:"Doomsday మొదటి భాగం; Avengers: Secret Wars డిసెంబర్ 2027 లో వస్తుంది. కామిక్స్‌లో డూమ్ చనిపోతున్న విశ్వాల ముక్కలతో ‘బ్యాటిల్‌వరల్డ్’ నిర్మిస్తాడు. ఇది కామిక్ చరిత్ర, స్పాయిలర్ కాదు."}}];
+
+/* ---------- characters ---------- */
+const TEAMS={
+ doom:{c:"#35e07a",n:{en:"The villain",kn:"ವಿಲನ್",te:"విలన్"}},
+ avengers:{c:"#5fb6ff",n:{en:"Avengers & allies",kn:"Avengers ಮತ್ತು ಮಿತ್ರರು",te:"Avengers & మిత్రులు"}},
+ asgard:{c:"#9ad0ff",n:{en:"Asgard",kn:"ಅಸ್ಗಾರ್ಡ್",te:"అస్గార్డ్"}},
+ new:{c:"#c9c9c9",n:{en:"New Avengers",kn:"ನ್ಯೂ ಅವೆಂಜರ್ಸ್",te:"న్యూ అవెంజర్స్"}},
+ wakanda:{c:"#b38cff",n:{en:"Wakanda & Talokan",kn:"ವಕಾಂಡ ಮತ್ತು ತಲೋಕಾನ್",te:"వకాండా & తలోకాన్"}},
+ ff:{c:"#4f8dff",n:{en:"Fantastic Four",kn:"ಫೆಂಟಾಸ್ಟಿಕ್ ಫೋರ್",te:"ఫెంటాస్టిక్ ఫోర్"}},
+ xmen:{c:"#ffcc33",n:{en:"X-Men",kn:"ಎಕ್ಸ್-ಮೆನ್",te:"ఎక్స్-మెన్"}}};
+
+// [team, actor, initials, name{en,kn,te}, lastSeen, know{en,kn,te}]
+const CH=[
+["doom","Robert Downey Jr.","DD",{en:"Doctor Doom",kn:"ಡಾಕ್ಟರ್ ಡೂಮ್",te:"డాక్టర్ డూమ్"},"The Fantastic Four: First Steps (mid-credits)",
+ {en:"The big bad. A genius-sorcerer-king in an iron mask who wants to fix reality his way. Yes, it’s RDJ, and no, he isn’t playing Tony.",kn:"ಮುಖ್ಯ ವಿಲನ್. ವಾಸ್ತವವನ್ನು ತನ್ನ ರೀತಿಯಲ್ಲಿ ಸರಿಪಡಿಸಲು ಬಯಸುವ, ಕಬ್ಬಿಣದ ಮುಖವಾಡದ ಮೇಧಾವಿ-ಮಾಂತ್ರಿಕ-ರಾಜ. ಹೌದು, ಅದು RDJ; ಇಲ್ಲ, ಅವರು ಟೋನಿ ಅಲ್ಲ.",te:"ప్రధాన విలన్. వాస్తవాన్ని తన పద్ధతిలో సరిచేయాలనుకునే, ఇనుప ముసుగు వేసుకున్న మేధావి-మాంత్రికుడు-రాజు. అవును, అది RDJ; కాదు, ఆయన టోనీ కాదు."}],
+["avengers","Anthony Mackie","SW",{en:"Sam Wilson / Captain America",kn:"ಸ್ಯಾಮ್ ವಿಲ್ಸನ್ / ಕ್ಯಾಪ್ಟನ್ ಅಮೆರಿಕಾ",te:"సామ్ విల్సన్ / కెప్టెన్ అమెరికా"},"Captain America: Brave New World",
+ {en:"Steve’s chosen successor. Flies with wings, carries the vibranium shield and is putting the Avengers back together.",kn:"ಸ್ಟೀವ್ ಆಯ್ಕೆ ಮಾಡಿದ ಉತ್ತರಾಧಿಕಾರಿ. ರೆಕ್ಕೆಗಳಿಂದ ಹಾರುತ್ತಾನೆ, ವೈಬ್ರೇನಿಯಮ್ ಶೀಲ್ಡ್ ಹಿಡಿಯುತ್ತಾನೆ, Avengers ಅನ್ನು ಮತ್ತೆ ಒಟ್ಟುಗೂಡಿಸುತ್ತಿದ್ದಾನೆ.",te:"స్టీవ్ ఎంచుకున్న వారసుడు. రెక్కలతో ఎగురుతాడు, వైబ్రేనియం షీల్డ్ పట్టుకుంటాడు, Avengers ని మళ్ళీ ఒక్కటి చేస్తున్నాడు."}],
+["avengers","Chris Evans","SR",{en:"Steve Rogers",kn:"ಸ್ಟೀವ್ ರೋಜರ್ಸ್",te:"స్టీవ్ రోజర్స్"},"Avengers: Endgame",
+ {en:"The original Captain America. He retired into the past to live with Peggy. The trailers show him back; how and why is the movie’s to reveal.",kn:"ಮೂಲ ಕ್ಯಾಪ್ಟನ್ ಅಮೆರಿಕಾ. ಪೆಗ್ಗಿ ಜೊತೆ ಬದುಕಲು ಹಿಂದಿನ ಕಾಲಕ್ಕೆ ನಿವೃತ್ತನಾದ. ಟ್ರೇಲರ್‌ಗಳಲ್ಲಿ ಅವನು ಮರಳಿದ್ದಾನೆ; ಹೇಗೆ, ಯಾಕೆ ಎಂಬುದು ಸಿನಿಮಾದಲ್ಲೇ.",te:"అసలైన కెప్టెన్ అమెరికా. పెగ్గీతో జీవించడానికి గతంలోకి రిటైర్ అయ్యాడు. ట్రైలర్లలో అతను తిరిగి వచ్చాడు; ఎలా, ఎందుకు అనేది సినిమాలోనే."}],
+["asgard","Chris Hemsworth","TH",{en:"Thor",kn:"ಥಾರ್",te:"థోర్"},"Thor: Love and Thunder",
+ {en:"God of Thunder and now a single dad to Love. The trailers show him squaring up to Doom.",kn:"ಗುಡುಗಿನ ದೇವರು, ಈಗ ಲವ್‌ಗೆ ಒಂಟಿ ಅಪ್ಪ. ಟ್ರೇಲರ್‌ಗಳಲ್ಲಿ ಡೂಮ್ ಎದುರು ನಿಲ್ಲುತ್ತಾನೆ.",te:"ఉరుముల దేవుడు, ఇప్పుడు లవ్‌కి ఒంటరి నాన్న. ట్రైలర్లలో డూమ్‌కి ఎదురు నిలుస్తాడు."}],
+["asgard","Tom Hiddleston","LO",{en:"Loki",kn:"ಲೋಕಿ",te:"లోకీ"},"Loki, Season 2",
+ {en:"Thor’s brother, now the ‘God of Stories’, holding every timeline together at the End of Time. If the multiverse is breaking, that’s his business.",kn:"ಥಾರ್‌ನ ತಮ್ಮ, ಈಗ ‘ಕಥೆಗಳ ದೇವರು’, ಸಮಯದ ಅಂತ್ಯದಲ್ಲಿ ಎಲ್ಲಾ ಟೈಮ್‌ಲೈನ್‌ಗಳನ್ನು ಹಿಡಿದಿದ್ದಾನೆ. ಮಲ್ಟಿವರ್ಸ್ ಒಡೆಯುತ್ತಿದ್ದರೆ ಅದು ಅವನ ವಿಷಯ.",te:"థోర్ తమ్ముడు, ఇప్పుడు ‘కథల దేవుడు’, కాలం చివరలో అన్ని టైమ్‌లైన్‌లను పట్టుకుని ఉన్నాడు. మల్టీవర్స్ విరిగిపోతుంటే అది అతని పనే."}],
+["new","Florence Pugh","YB",{en:"Yelena Belova",kn:"ಯೆಲೆನಾ ಬೆಲೋವಾ",te:"యెలెనా బెలోవా"},"Thunderbolts*",
+ {en:"Natasha’s sister and a trained Black Widow. The heart and leader of the New Avengers. Sarcastic, brave, and dealing with grief.",kn:"ನತಾಶಾಳ ತಂಗಿ, ತರಬೇತಿ ಪಡೆದ ಬ್ಲ್ಯಾಕ್ ವಿಡೋ. ನ್ಯೂ ಅವೆಂಜರ್ಸ್‌ನ ಹೃದಯ ಮತ್ತು ನಾಯಕಿ. ವ್ಯಂಗ್ಯ, ಧೈರ್ಯ, ಮತ್ತು ದುಃಖದೊಂದಿಗೆ ಹೋರಾಟ.",te:"నటాషా చెల్లెలు, శిక్షణ పొందిన బ్లాక్ విడో. న్యూ అవెంజర్స్ గుండె, నాయకురాలు. వ్యంగ్యం, ధైర్యం, దుఃఖంతో పోరాటం."}],
+["new","Sebastian Stan","BB",{en:"Bucky Barnes",kn:"ಬಕಿ ಬಾರ್ನ್ಸ್",te:"బకీ బార్న్స్"},"Thunderbolts*",
+ {en:"Steve’s oldest friend, ex-Winter Soldier, now a US congressman who joined the New Avengers. Metal arm, many regrets.",kn:"ಸ್ಟೀವ್‌ನ ಹಳೆಯ ಗೆಳೆಯ, ಮಾಜಿ ವಿಂಟರ್ ಸೋಲ್ಜರ್, ಈಗ ಅಮೆರಿಕದ ಕಾಂಗ್ರೆಸ್ ಸದಸ್ಯ ಮತ್ತು ನ್ಯೂ ಅವೆಂಜರ್ಸ್ ಸದಸ್ಯ. ಲೋಹದ ಕೈ, ಅನೇಕ ಪಶ್ಚಾತ್ತಾಪ.",te:"స్టీవ్ పాత స్నేహితుడు, మాజీ వింటర్ సోల్జర్, ఇప్పుడు అమెరికా కాంగ్రెస్ సభ్యుడు, న్యూ అవెంజర్స్‌లో చేరాడు. లోహపు చేయి, ఎన్నో పశ్చాత్తాపాలు."}],
+["new","David Harbour","RG",{en:"Red Guardian",kn:"ರೆಡ್ ಗಾರ್ಡಿಯನ್",te:"రెడ్ గార్డియన్"},"Thunderbolts*",
+ {en:"Alexei, Yelena’s loud, lovable father figure and Russia’s answer to Captain America. Comic relief with super-strength.",kn:"ಅಲೆಕ್ಸಿ — ಯೆಲೆನಾಳ ಗದ್ದಲದ, ಪ್ರೀತಿಯ ಅಪ್ಪನಂತಹವನು, ರಷ್ಯಾದ ಕ್ಯಾಪ್ಟನ್ ಅಮೆರಿಕಾ. ಸೂಪರ್-ಬಲದೊಂದಿಗೆ ಹಾಸ್ಯ.",te:"అలెక్సీ — యెలెనాకి గోలగోలగా ఉండే, ప్రేమగల నాన్న లాంటివాడు, రష్యా కెప్టెన్ అమెరికా. సూపర్-బలంతో కామెడీ."}],
+["new","Wyatt Russell","JW",{en:"John Walker / US Agent",kn:"ಜಾನ್ ವಾಕರ್ / US ಏಜೆಂಟ್",te:"జాన్ వాకర్ / US ఏజెంట్"},"Thunderbolts*",
+ {en:"The super-soldier who once tried to be Captain America and failed badly. Now on Yelena’s team, still rough around the edges.",kn:"ಒಮ್ಮೆ ಕ್ಯಾಪ್ಟನ್ ಅಮೆರಿಕಾ ಆಗಲು ಹೋಗಿ ಸೋತ ಸೂಪರ್-ಸೈನಿಕ. ಈಗ ಯೆಲೆನಾಳ ತಂಡದಲ್ಲಿ, ಇನ್ನೂ ಒರಟು.",te:"ఒకప్పుడు కెప్టెన్ అమెరికా కావాలని ప్రయత్నించి ఘోరంగా విఫలమైన సూపర్-సైనికుడు. ఇప్పుడు యెలెనా టీమ్‌లో, ఇంకా కాస్త దురుసు."}],
+["new","Hannah John-Kamen","GH",{en:"Ghost",kn:"ಘೋಸ್ಟ್",te:"ఘోస్ట్"},"Thunderbolts*",
+ {en:"Ava Starr can phase through walls and people. A former villain from Ant-Man and the Wasp, now a New Avenger.",kn:"ಏವಾ ಸ್ಟಾರ್ ಗೋಡೆಗಳು ಮತ್ತು ಜನರ ಮೂಲಕ ಹಾದುಹೋಗಬಲ್ಲಳು. Ant-Man and the Wasp ನ ಮಾಜಿ ವಿಲನ್, ಈಗ ನ್ಯೂ ಅವೆಂಜರ್.",te:"ఏవా స్టార్ గోడలు, మనుషుల గుండా దూసుకుపోగలదు. Ant-Man and the Wasp లోని మాజీ విలన్, ఇప్పుడు న్యూ అవెంజర్."}],
+["new","Lewis Pullman","SE",{en:"Bob / Sentry",kn:"ಬಾಬ್ / ಸೆಂಟ್ರಿ",te:"బాబ్ / సెంట్రీ"},"Thunderbolts*",
+ {en:"A fragile man with godlike power and a terrifying dark side, the Void. The team’s secret weapon, and biggest risk.",kn:"ದೇವರಂತಹ ಶಕ್ತಿ ಮತ್ತು ಭಯಾನಕ ಕತ್ತಲ ಮುಖ ‘ವಾಯ್ಡ್’ ಹೊಂದಿರುವ ಸೂಕ್ಷ್ಮ ಮನುಷ್ಯ. ತಂಡದ ರಹಸ್ಯ ಅಸ್ತ್ರ, ಮತ್ತು ದೊಡ್ಡ ಅಪಾಯ.",te:"దేవుడిలాంటి శక్తి, భయంకరమైన చీకటి కోణం ‘వాయిడ్’ ఉన్న సున్నితమైన మనిషి. టీమ్ రహస్య ఆయుధం, అతిపెద్ద ప్రమాదం కూడా."}],
+["avengers","Danny Ramirez","JT",{en:"Joaquin Torres / Falcon",kn:"ಹೋಕಿನ್ ಟೊರೆಸ್ / ಫಾಲ್ಕನ್",te:"హోకిన్ టొరెస్ / ఫాల్కన్"},"Captain America: Brave New World",
+ {en:"Sam’s young partner who took over the Falcon wings. Eager, loyal, and Sam’s first recruit.",kn:"ಫಾಲ್ಕನ್ ರೆಕ್ಕೆಗಳನ್ನು ಪಡೆದ ಸ್ಯಾಮ್‌ನ ಯುವ ಜೊತೆಗಾರ. ಉತ್ಸಾಹಿ, ನಿಷ್ಠಾವಂತ, ಸ್ಯಾಮ್‌ನ ಮೊದಲ ನೇಮಕ.",te:"ఫాల్కన్ రెక్కలు అందుకున్న సామ్ యువ భాగస్వామి. ఉత్సాహవంతుడు, విశ్వాసపాత్రుడు, సామ్ మొదటి రిక్రూట్."}],
+["avengers","Paul Rudd","AM",{en:"Scott Lang / Ant-Man",kn:"ಸ್ಕಾಟ್ ಲ್ಯಾಂಗ್ / ಆಂಟ್-ಮ್ಯಾನ್",te:"స్కాట్ లాంగ్ / యాంట్-మ్యాన్"},"Ant-Man and the Wasp: Quantumania",
+ {en:"Shrinks, grows giant, and has more multiverse experience than most after surviving the Quantum Realm. The funny one who saved the day in Endgame.",kn:"ಚಿಕ್ಕದಾಗುತ್ತಾನೆ, ದೈತ್ಯನಾಗುತ್ತಾನೆ; ಕ್ವಾಂಟಮ್ ರೆಲ್ಮ್‌ನಿಂದ ಬದುಕಿ ಬಂದ ಮೇಲೆ ಮಲ್ಟಿವರ್ಸ್ ಅನುಭವ ಹೆಚ್ಚು. Endgame ನಲ್ಲಿ ದಿನ ಉಳಿಸಿದ ತಮಾಷೆಯ ವ್ಯಕ್ತಿ.",te:"చిన్నగా అవుతాడు, భారీగా పెరుగుతాడు; క్వాంటమ్ రెల్మ్ నుండి బతికి వచ్చాక మల్టీవర్స్ అనుభవం ఎక్కువ. Endgame లో రోజును కాపాడిన సరదా మనిషి."}],
+["avengers","Simu Liu","SC",{en:"Shang-Chi",kn:"ಶಾಂಗ್-ಚಿ",te:"షాంగ్-చి"},"Shang-Chi and the Legend of the Ten Rings",
+ {en:"Martial-arts master who wields the Ten Rings, mysterious alien-like weapons that seemed to send a signal into space.",kn:"ಹತ್ತು ಉಂಗುರಗಳನ್ನು ಹಿಡಿಯುವ ಸಮರ ಕಲೆಯ ಗುರು; ಆ ನಿಗೂಢ ಆಯುಧಗಳು ಅಂತರಿಕ್ಷಕ್ಕೆ ಸಂಕೇತ ಕಳುಹಿಸಿದಂತಿತ್ತು.",te:"పది ఉంగరాలను ధరించే మార్షల్-ఆర్ట్స్ గురువు; ఆ రహస్య ఆయుధాలు అంతరిక్షానికి సంకేతం పంపినట్టు కనిపించింది."}],
+["wakanda","Letitia Wright","SH",{en:"Shuri / Black Panther",kn:"ಶೂರಿ / ಬ್ಲ್ಯಾಕ್ ಪ್ಯಾಂಥರ್",te:"షూరి / బ్లాక్ పాంథర్"},"Black Panther: Wakanda Forever",
+ {en:"T’Challa’s genius sister, now the Black Panther. Possibly the smartest scientist alive in the MCU.",kn:"ಟಿ’ಚಾಲಾನ ಪ್ರತಿಭಾವಂತ ತಂಗಿ, ಈಗ ಬ್ಲ್ಯಾಕ್ ಪ್ಯಾಂಥರ್. MCU ಯಲ್ಲಿ ಬದುಕಿರುವ ಅತ್ಯಂತ ಬುದ್ಧಿವಂತ ವಿಜ್ಞಾನಿ ಇರಬಹುದು.",te:"టి’చాలా మేధావి చెల్లెలు, ఇప్పుడు బ్లాక్ పాంథర్. MCU లో బతికి ఉన్న అత్యంత తెలివైన శాస్త్రవేత్త కావచ్చు."}],
+["wakanda","Winston Duke","MB",{en:"M’Baku",kn:"ಎಂ’ಬಾಕು",te:"ఎం’బాకు"},"Black Panther: Wakanda Forever",
+ {en:"Leader of the Jabari mountain tribe and a fierce, funny protector of Wakanda.",kn:"ಜಬಾರಿ ಪರ್ವತ ಬುಡಕಟ್ಟಿನ ನಾಯಕ; ವಕಾಂಡದ ಉಗ್ರ ಮತ್ತು ತಮಾಷೆಯ ರಕ್ಷಕ.",te:"జబారి పర్వత తెగ నాయకుడు; వకాండాకు భీకరమైన, సరదా రక్షకుడు."}],
+["wakanda","Tenoch Huerta Mejía","NA",{en:"Namor",kn:"ನಮೋರ್",te:"నమోర్"},"Black Panther: Wakanda Forever",
+ {en:"Winged-ankle king of the underwater nation Talokan. Proud, ancient and very powerful. An uneasy ally.",kn:"ಸಮುದ್ರದಡಿಯ ರಾಷ್ಟ್ರ ತಲೋಕಾನ್‌ನ ರೆಕ್ಕೆ-ಕಾಲಿನ ರಾಜ. ಅಹಂಕಾರಿ, ಪ್ರಾಚೀನ, ಅತಿ ಶಕ್ತಿಶಾಲಿ. ನಂಬಲು ಕಷ್ಟದ ಮಿತ್ರ.",te:"సముద్రగర్భ దేశం తలోకాన్ రెక్కల-కాళ్ళ రాజు. గర్వం, ప్రాచీనం, అతి శక్తిమంతుడు. నమ్మలేని మిత్రుడు."}],
+["ff","Pedro Pascal","RR",{en:"Reed Richards / Mister Fantastic",kn:"ರೀಡ್ ರಿಚರ್ಡ್ಸ್ / ಮಿಸ್ಟರ್ ಫೆಂಟಾಸ್ಟಿಕ್",te:"రీడ్ రిచర్డ్స్ / మిస్టర్ ఫెంటాస్టిక్"},"The Fantastic Four: First Steps",
+ {en:"Stretchy genius scientist and leader of the Four. Doom’s oldest rival in the comics.",kn:"ಎಳೆದು ಹಿಗ್ಗುವ ಮೇಧಾವಿ ವಿಜ್ಞಾನಿ, ನಾಲ್ವರ ನಾಯಕ. ಕಾಮಿಕ್ಸ್‌ನಲ್ಲಿ ಡೂಮ್‌ನ ಹಳೆಯ ಪ್ರತಿಸ್ಪರ್ಧಿ.",te:"సాగే శరీరం ఉన్న మేధావి శాస్త్రవేత్త, నలుగురి నాయకుడు. కామిక్స్‌లో డూమ్ పాత ప్రత్యర్థి."}],
+["ff","Vanessa Kirby","SS",{en:"Sue Storm / Invisible Woman",kn:"ಸೂ ಸ್ಟಾರ್ಮ್ / ಇನ್‌ವಿಸಿಬಲ್ ವುಮನ್",te:"సూ స్టార్మ్ / ఇన్‌విజిబుల్ ఉమన్"},"The Fantastic Four: First Steps",
+ {en:"Turns invisible and projects force fields strong enough to push back Galactus. Mum of Franklin.",kn:"ಅದೃಶ್ಯಳಾಗುತ್ತಾಳೆ; ಗ್ಯಾಲಕ್ಟಸ್‌ನನ್ನೇ ಹಿಂದೆ ತಳ್ಳುವಷ್ಟು ಬಲವಾದ ಶಕ್ತಿ ಕವಚಗಳನ್ನು ಸೃಷ್ಟಿಸುತ್ತಾಳೆ. ಫ್ರಾಂಕ್ಲಿನ್‌ನ ತಾಯಿ.",te:"అదృశ్యమవుతుంది; గెలాక్టస్‌నే వెనక్కి నెట్టేంత బలమైన శక్తి కవచాలు సృష్టిస్తుంది. ఫ్రాంక్లిన్ తల్లి."}],
+["ff","Joseph Quinn","JS",{en:"Johnny Storm / Human Torch",kn:"ಜಾನಿ ಸ್ಟಾರ್ಮ್ / ಹ್ಯೂಮನ್ ಟಾರ್ಚ್",te:"జానీ స్టార్మ్ / హ్యూమన్ టార్చ్"},"The Fantastic Four: First Steps",
+ {en:"Sue’s hot-headed little brother who bursts into flame and flies. ‘Flame on!’",kn:"ಬೆಂಕಿಯಾಗಿ ಹಾರುವ ಸೂ ಅವರ ಮುಂಗೋಪಿ ತಮ್ಮ. ‘ಫ್ಲೇಮ್ ಆನ್!’",te:"మంటగా మారి ఎగిరే సూ ముక్కోపి తమ్ముడు. ‘ఫ్లేమ్ ఆన్!’"}],
+["ff","Ebon Moss-Bachrach","BG",{en:"Ben Grimm / The Thing",kn:"ಬೆನ್ ಗ್ರಿಮ್ / ದಿ ಥಿಂಗ್",te:"బెన్ గ్రిమ్ / ది థింగ్"},"The Fantastic Four: First Steps",
+ {en:"Rock-skinned strongman with a soft heart. ‘It’s clobberin’ time!’",kn:"ಬಂಡೆಯ ಚರ್ಮದ ಬಲಶಾಲಿ, ಮೃದು ಹೃದಯ. ‘ಇಟ್ಸ್ ಕ್ಲಾಬರಿನ್ ಟೈಮ್!’",te:"రాతి చర్మం ఉన్న బలశాలి, మెత్తని మనసు. ‘ఇట్స్ క్లాబరిన్ టైమ్!’"}],
+["xmen","Patrick Stewart","PX",{en:"Professor X",kn:"ಪ್ರೊಫೆಸರ್ X",te:"ప్రొఫెసర్ X"},"X-Men films; a variant in Multiverse of Madness",
+ {en:"Charles Xavier, the world’s strongest telepath and founder of the X-Men. Believes mutants and humans can live in peace.",kn:"ಚಾರ್ಲ್ಸ್ ಕ್ಸೇವಿಯರ್, ಜಗತ್ತಿನ ಅತ್ಯಂತ ಶಕ್ತಿಶಾಲಿ ಮನೋಶಕ್ತಿಧಾರಿ, X-Men ಸ್ಥಾಪಕ. ಮ್ಯೂಟೆಂಟ್‌ಗಳು ಮತ್ತು ಮನುಷ್ಯರು ಶಾಂತಿಯಿಂದ ಬದುಕಬಹುದು ಎಂದು ನಂಬುತ್ತಾರೆ.",te:"చార్లెస్ జేవియర్, ప్రపంచంలోనే అత్యంత శక్తివంతమైన టెలిపాత్, X-Men స్థాపకుడు. మ్యూటెంట్లు, మనుషులు శాంతిగా జీవించగలరని నమ్ముతారు."}],
+["xmen","Ian McKellen","MG",{en:"Magneto",kn:"ಮ್ಯಾಗ್ನೀಟೋ",te:"మాగ్నీటో"},"X-Men: The Last Stand",
+ {en:"Erik Lehnsherr, master of magnetism. Charles’s oldest friend and rival, who thinks mutants must protect themselves at any cost.",kn:"ಎರಿಕ್ ಲೆನ್ಶೆರ್, ಕಾಂತಶಕ್ತಿಯ ಒಡೆಯ. ಚಾರ್ಲ್ಸ್‌ನ ಹಳೆಯ ಗೆಳೆಯ ಮತ್ತು ಪ್ರತಿಸ್ಪರ್ಧಿ; ಮ್ಯೂಟೆಂಟ್‌ಗಳು ಯಾವ ಬೆಲೆ ತೆತ್ತಾದರೂ ತಮ್ಮನ್ನು ರಕ್ಷಿಸಿಕೊಳ್ಳಬೇಕು ಎನ್ನುತ್ತಾನೆ.",te:"ఎరిక్ లెన్‌షెర్, అయస్కాంత శక్తికి అధిపతి. చార్లెస్ పాత స్నేహితుడు, ప్రత్యర్థి; మ్యూటెంట్లు ఏ ధరకైనా తమను కాపాడుకోవాలంటాడు."}],
+["xmen","James Marsden","CY",{en:"Cyclops",kn:"ಸೈಕ್ಲಾಪ್ಸ್",te:"సైక్లాప్స్"},"X-Men: Days of Future Past",
+ {en:"Scott Summers fires optic blasts from his eyes, held back by ruby glasses. Field leader of the X-Men; the trailer gives him the rallying cry.",kn:"ಸ್ಕಾಟ್ ಸಮ್ಮರ್ಸ್ ಕಣ್ಣುಗಳಿಂದ ಶಕ್ತಿ ಕಿರಣ ಹಾರಿಸುತ್ತಾನೆ; ಕೆಂಪು ಕನ್ನಡಕ ಅದನ್ನು ತಡೆಯುತ್ತದೆ. X-Men ನ ಕ್ಷೇತ್ರ ನಾಯಕ; ಟ್ರೇಲರ್‌ನಲ್ಲಿ ಅವನದೇ ಯುದ್ಧ ಘೋಷಣೆ.",te:"స్కాట్ సమ్మర్స్ కళ్ళ నుండి శక్తి కిరణాలు వదులుతాడు; ఎర్ర కళ్ళద్దాలు వాటిని ఆపుతాయి. X-Men ఫీల్డ్ లీడర్; ట్రైలర్‌లో అతనిదే యుద్ధ నినాదం."}],
+["xmen","Kelsey Grammer","BE",{en:"Beast",kn:"ಬೀಸ್ಟ್",te:"బీస్ట్"},"The Marvels (post-credits)",
+ {en:"Hank McCoy: blue, furry, brilliant scientist. He already popped up in the MCU at the end of The Marvels.",kn:"ಹ್ಯಾಂಕ್ ಮೆಕಾಯ್: ನೀಲಿ, ರೋಮಭರಿತ, ಪ್ರತಿಭಾವಂತ ವಿಜ್ಞಾನಿ. The Marvels ಕೊನೆಯಲ್ಲಿ MCU ನಲ್ಲಿ ಈಗಾಗಲೇ ಕಾಣಿಸಿಕೊಂಡಿದ್ದ.",te:"హ్యాంక్ మెకాయ్: నీలం, రోమాలతో, మేధావి శాస్త్రవేత్త. The Marvels చివరలో MCU లో ఇప్పటికే కనిపించాడు."}],
+["xmen","Rebecca Romijn","MY",{en:"Mystique",kn:"ಮಿಸ್ಟಿಕ್",te:"మిస్టిక్"},"X-Men: The Last Stand",
+ {en:"Blue shapeshifter who can become anyone. Usually on Magneto’s side.",kn:"ಯಾರಾಗಿಯಾದರೂ ರೂಪ ಬದಲಿಸಬಲ್ಲ ನೀಲಿ ವೇಷಧಾರಿ. ಸಾಮಾನ್ಯವಾಗಿ ಮ್ಯಾಗ್ನೀಟೋ ಪರ.",te:"ఎవరిలాగైనా రూపం మార్చగల నీలి రూపధారి. సాధారణంగా మాగ్నీటో వైపు."}],
+["xmen","Alan Cumming","NC",{en:"Nightcrawler",kn:"ನೈಟ್‌ಕ್ರಾಲರ್",te:"నైట్‌క్రాలర్"},"X2: X-Men United",
+ {en:"Kurt Wagner teleports in a puff of smoke. Blue, tailed and deeply kind.",kn:"ಕರ್ಟ್ ವ್ಯಾಗ್ನರ್ ಹೊಗೆಯ ಸುರುಳಿಯಲ್ಲಿ ಟೆಲಿಪೋರ್ಟ್ ಆಗುತ್ತಾನೆ. ನೀಲಿ, ಬಾಲವುಳ್ಳ, ತುಂಬಾ ದಯಾಳು.",te:"కర్ట్ వాగ్నర్ పొగ మేఘంలో టెలిపోర్ట్ అవుతాడు. నీలం, తోకతో, చాలా దయగలవాడు."}],
+["xmen","Channing Tatum","GA",{en:"Gambit",kn:"ಗ್ಯಾಂಬಿಟ್",te:"గాంబిట్"},"Deadpool & Wolverine",
+ {en:"Cajun card-thrower who charges objects with explosive energy. Saved from the Void, he finally gets his big-screen moment.",kn:"ವಸ್ತುಗಳಿಗೆ ಸ್ಫೋಟಕ ಶಕ್ತಿ ತುಂಬಿ ಕಾರ್ಡ್ ಎಸೆಯುವ ಕೇಜನ್. ವಾಯ್ಡ್‌ನಿಂದ ಉಳಿದು, ಕೊನೆಗೂ ದೊಡ್ಡ ಪರದೆಯ ಅವಕಾಶ ಪಡೆದ.",te:"వస్తువులకు పేలుడు శక్తి నింపి కార్డులు విసిరే కేజన్. వాయిడ్ నుండి బయటపడి, చివరకు పెద్ద తెరపై అవకాశం పొందాడు."}]];
+
+/* ---------- watchlist ---------- */
+const WL={must:[
+ ["endgame","Avengers: Endgame (2019)",{en:"Where it all ended, and where Steve’s story paused.",kn:"ಎಲ್ಲವೂ ಮುಗಿದ ಸ್ಥಳ; ಸ್ಟೀವ್ ಕಥೆ ನಿಂತ ಸ್ಥಳ.",te:"అంతా ముగిసిన చోటు; స్టీవ్ కథ ఆగిన చోటు."}],
+ ["loki","Loki, Seasons 1–2",{en:"The multiverse explained. Skim the last two episodes if short on time.",kn:"ಮಲ್ಟಿವರ್ಸ್ ವಿವರಣೆ. ಸಮಯ ಕಮ್ಮಿಯಿದ್ದರೆ ಕೊನೆಯ ಎರಡು ಎಪಿಸೋಡ್ ನೋಡಿ.",te:"మల్టీవర్స్ వివరణ. టైమ్ తక్కువైతే చివరి రెండు ఎపిసోడ్లు చూడండి."}],
+ ["tbolts","Thunderbolts* (2025)",{en:"Doomsday starts 14 months after this.",kn:"ಇದರ 14 ತಿಂಗಳ ನಂತರ Doomsday ಶುರು.",te:"దీని తర్వాత 14 నెలలకు Doomsday మొదలు."}],
+ ["ff","The Fantastic Four: First Steps (2025)",{en:"Meet the Four, Franklin, and Doom’s first look.",kn:"ನಾಲ್ವರು, ಫ್ರಾಂಕ್ಲಿನ್ ಮತ್ತು ಡೂಮ್‌ನ ಮೊದಲ ನೋಟ.",te:"నలుగురు, ఫ్రాంక్లిన్, డూమ్ మొదటి లుక్."}],
+ ["bnw","Captain America: Brave New World (2025)",{en:"Sam as Cap and the Avengers reboot.",kn:"ಕ್ಯಾಪ್ ಆಗಿ ಸ್ಯಾಮ್, Avengers ಮರುಆರಂಭ.",te:"క్యాప్‌గా సామ్, Avengers రీబూట్."}],
+ ["dpw","Deadpool & Wolverine (2024)",{en:"The X-Men universe and Gambit.",kn:"X-Men ವಿಶ್ವ ಮತ್ತು ಗ್ಯಾಂಬಿಟ್.",te:"X-Men విశ్వం, గాంబిట్."}]],
+nice:[
+ ["mom","Doctor Strange in the Multiverse of Madness (2022)",{en:"Incursions, explained on screen.",kn:"ಇನ್‌ಕರ್ಷನ್ ಪರದೆಯ ಮೇಲೆ ವಿವರಣೆ.",te:"ఇన్‌కర్షన్లు తెరపై వివరణ."}],
+ ["wf","Black Panther: Wakanda Forever (2022)",{en:"Shuri, M’Baku and Namor.",kn:"ಶೂರಿ, ಎಂ’ಬಾಕು ಮತ್ತು ನಮೋರ್.",te:"షూరి, ఎం’బాకు, నమోర్."}],
+ ["lt","Thor: Love and Thunder (2022)",{en:"Where Thor is now.",kn:"ಥಾರ್ ಈಗ ಎಲ್ಲಿದ್ದಾನೆ.",te:"థోర్ ఇప్పుడు ఎక్కడ ఉన్నాడు."}],
+ ["sc","Shang-Chi and the Legend of the Ten Rings (2021)",{en:"The Ten Rings mystery.",kn:"ಹತ್ತು ಉಂಗುರಗಳ ರಹಸ್ಯ.",te:"పది ఉంగరాల రహస్యం."}],
+ ["qm","Ant-Man and the Wasp: Quantumania (2023)",{en:"Scott’s latest adventure.",kn:"ಸ್ಕಾಟ್‌ನ ಇತ್ತೀಚಿನ ಸಾಹಸ.",te:"స్కాట్ తాజా సాహసం."}],
+ ["xm","X-Men (2000) & X2 (2003)",{en:"Meet the original X-Men cast.",kn:"ಮೂಲ X-Men ಪಾತ್ರವರ್ಗ ಪರಿಚಯ.",te:"అసలు X-Men తారాగణం పరిచయం."}],
+ ["dofp","X-Men: Days of Future Past (2014)",{en:"The best of the old X-Men films.",kn:"ಹಳೆಯ X-Men ಸಿನಿಮಾಗಳಲ್ಲಿ ಅತ್ಯುತ್ತಮ.",te:"పాత X-Men సినిమాల్లో అత్యుత్తమం."}]]};
+
+/* ---------- quiz ---------- */
+const QZ=[
+{q:{en:"Who plays Doctor Doom?",kn:"ಡಾಕ್ಟರ್ ಡೂಮ್ ಪಾತ್ರ ಯಾರು ಮಾಡುತ್ತಿದ್ದಾರೆ?",te:"డాక్టర్ డూమ్‌గా ఎవరు నటిస్తున్నారు?"},o:["Robert Downey Jr.","Pedro Pascal","Chris Evans","Tom Hiddleston"],a:0},
+{q:{en:"What is an ‘incursion’?",kn:"‘ಇನ್‌ಕರ್ಷನ್’ ಎಂದರೇನು?",te:"‘ఇన్‌కర్షన్’ అంటే ఏమిటి?"},o:{en:["Two universes colliding","A time-travel suit","A Wakandan weapon","A TVA prison"],kn:["ಎರಡು ವಿಶ್ವಗಳ ಡಿಕ್ಕಿ","ಟೈಮ್-ಟ್ರಾವೆಲ್ ಸೂಟ್","ವಕಾಂಡದ ಆಯುಧ","TVA ಜೈಲು"],te:["రెండు విశ్వాల ఢీ","టైమ్-ట్రావెల్ సూట్","వకాండా ఆయుధం","TVA జైలు"]},a:0},
+{q:{en:"Who leads the New Avengers?",kn:"ನ್ಯೂ ಅವೆಂಜರ್ಸ್ ನಾಯಕಿ ಯಾರು?",te:"న్యూ అవెంజర్స్‌కి నాయకత్వం ఎవరు?"},o:{en:["Shuri","Yelena Belova","Sue Storm","Mystique"],kn:["ಶೂರಿ","ಯೆಲೆನಾ ಬೆಲೋವಾ","ಸೂ ಸ್ಟಾರ್ಮ್","ಮಿಸ್ಟಿಕ್"],te:["షూరి","యెలెనా బెలోవా","సూ స్టార్మ్","మిస్టిక్"]},a:1},
+{q:{en:"Which universe are the Fantastic Four from?",kn:"ಫೆಂಟಾಸ್ಟಿಕ್ ಫೋರ್ ಯಾವ ವಿಶ್ವದವರು?",te:"ఫెంటాస్టిక్ ఫోర్ ఏ విశ్వానికి చెందినవారు?"},o:["Earth-616","Earth-838","Earth-828","Earth-199999"],a:2},
+{q:{en:"Where did we last see Loki?",kn:"ಲೋಕಿಯನ್ನು ಕೊನೆಯದಾಗಿ ಎಲ್ಲಿ ನೋಡಿದೆವು?",te:"లోకీని చివరిసారి ఎక్కడ చూశాం?"},o:{en:["Ruling Asgard","Holding the timelines at the End of Time","In prison on Sakaar","Teaching at Xavier’s school"],kn:["ಅಸ್ಗಾರ್ಡ್ ಆಳುತ್ತಾ","ಸಮಯದ ಅಂತ್ಯದಲ್ಲಿ ಟೈಮ್‌ಲೈನ್‌ಗಳನ್ನು ಹಿಡಿದು","ಸಕಾರ್‌ನ ಜೈಲಿನಲ್ಲಿ","ಕ್ಸೇವಿಯರ್ ಶಾಲೆಯಲ್ಲಿ ಪಾಠ ಮಾಡುತ್ತಾ"],te:["అస్గార్డ్‌ను పాలిస్తూ","కాలం చివరలో టైమ్‌లైన్‌లను పట్టుకుని","సకార్ జైలులో","జేవియర్ స్కూల్‌లో పాఠాలు చెబుతూ"]},a:1},
+{q:{en:"Who is the current Black Panther?",kn:"ಈಗಿನ ಬ್ಲ್ಯಾಕ್ ಪ್ಯಾಂಥರ್ ಯಾರು?",te:"ప్రస్తుత బ్లాక్ పాంథర్ ఎవరు?"},o:{en:["M’Baku","Namor","Shuri","Okoye"],kn:["ಎಂ’ಬಾಕು","ನಮೋರ್","ಶೂರಿ","ಒಕೋಯೆ"],te:["ఎం’బాకు","నమోర్","షూరి","ఒకోయే"]},a:2},
+{q:{en:"What is Sentry’s dark side called?",kn:"ಸೆಂಟ್ರಿಯ ಕತ್ತಲ ಮುಖದ ಹೆಸರೇನು?",te:"సెంట్రీ చీకటి కోణం పేరు ఏమిటి?"},o:{en:["The Abyss","The Void","Dormammu","The Shadow King"],kn:["ದಿ ಅಬಿಸ್","ದಿ ವಾಯ್ಡ್","ಡೊರ್ಮಮ್ಮು","ದಿ ಶ್ಯಾಡೋ ಕಿಂಗ್"],te:["ది అబిస్","ది వాయిడ్","డోర్మమ్ము","ది షాడో కింగ్"]},a:1},
+{q:{en:"What is Reed and Sue’s baby called?",kn:"ರೀಡ್ ಮತ್ತು ಸೂ ಅವರ ಮಗುವಿನ ಹೆಸರೇನು?",te:"రీడ్, సూ ల బిడ్డ పేరు ఏమిటి?"},o:{en:["Victor","Franklin","Johnny","Benjamin"],kn:["ವಿಕ್ಟರ್","ಫ್ರಾಂಕ್ಲಿನ್","ಜಾನಿ","ಬೆಂಜಮಿನ್"],te:["విక్టర్","ఫ్రాంక్లిన్","జానీ","బెంజమిన్"]},a:1},
+{q:{en:"Who did Steve Rogers give his shield to?",kn:"ಸ್ಟೀವ್ ರೋಜರ್ಸ್ ತನ್ನ ಶೀಲ್ಡ್ ಯಾರಿಗೆ ಕೊಟ್ಟ?",te:"స్టీవ్ రోజర్స్ తన షీల్డ్ ఎవరికి ఇచ్చాడు?"},o:{en:["Bucky Barnes","John Walker","Sam Wilson","Thor"],kn:["ಬಕಿ ಬಾರ್ನ್ಸ್","ಜಾನ್ ವಾಕರ್","ಸ್ಯಾಮ್ ವಿಲ್ಸನ್","ಥಾರ್"],te:["బకీ బార్న్స్","జాన్ వాకర్","సామ్ విల్సన్","థోర్"]},a:2},
+{q:{en:"Which film comes after Doomsday?",kn:"Doomsday ನಂತರ ಯಾವ ಸಿನಿಮಾ?",te:"Doomsday తర్వాత ఏ సినిమా?"},o:["Avengers: The Kang Dynasty","Avengers: Secret Wars","Avengers: Age of Ultron 2","Avengers: Endgame 2"],a:1}];
+
+/* ---------- state & helpers ---------- */
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let L=store.get("dd-lang","en"); if(!UI[L])L="en";
+let world=0, crashed=false, ti=TL.length-1, team="all", watched=store.get("dd-watch",{});
+let qi=0, qs=0, picked=null, qdone=false;
+const u=()=>UI[L], tx=o=>o[L]||o.en;
+const IDS=["universes","story","concepts","characters","watch","quiz","tips"];
+
+function renderStatic(){
+  document.documentElement.lang=L;
+  document.querySelectorAll("[data-t]").forEach(el=>{const v=u()[el.dataset.t]; if(typeof v==="string")el.textContent=v});
+  document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
+  $("#nav").innerHTML=u().nav.map((n,i)=>`<a href="#${IDS[i]}">${n}</a>`).join("");
+  $("#when").textContent=u().when;
+  $("#facts").innerHTML=u().facts.map(f=>`<div><small>${f[0]}</small><b>${f[1]}</b></div>`).join("");
+  $("#q").placeholder=u().search;
+  $("#crash").textContent=crashed?u().uncrash:u().crash;
+  $("#tipgrid").innerHTML=u().tips.map(t=>`<div class="tip"><b>${t[0]}</b>${t[1]}</div>`).join("");
+}
+
+/* countdown */
+const target=new Date(2026,11,17,0,0,0);
+function tick(){
+  const ms=target-new Date();
+  if(ms<=0){$("#count").innerHTML="";$("#when").textContent=u().out;return}
+  const v=[Math.floor(ms/864e5),Math.floor(ms/36e5)%24,Math.floor(ms/6e4)%60,Math.floor(ms/1e3)%60];
+  $("#count").innerHTML=v.map((n,i)=>`<div><b>${String(n).padStart(2,"0")}</b><small>${u().cd[i]}</small></div>`).join("");
+}
+
+/* universes */
+function renderWorlds(){
+  $("#orbs").innerHTML=WORLDS.map((w,i)=>`<button class="orb ${w.k}" data-i="${i}" aria-pressed="${i===world}"><span>${tx(w.n)}<small>${tx(w.s)}</small></span></button>`).join("");
+  $("#orbs").classList.toggle("crash",crashed);
+  const w=WORLDS[world];
+  const ppl=CH.filter(c=>w.t.includes(c[0])).map(c=>tx(c[3]));
+  $("#upanel").innerHTML=`<h3>${tx(w.n)} · ${tx(w.s)}</h3><p>${tx(w.d)}</p><b>${u().who}</b><p style="color:var(--mute);margin:.3em 0 0">${ppl.join(" · ")}</p>`;
+}
+
+/* timeline */
+function renderTL(){
+  $("#tlist").innerHTML=TL.map((t,i)=>`<li><button data-i="${i}" aria-pressed="${i===ti}"><b>${t.y}</b>${t.f}</button></li>`).join("");
+  const t=TL[ti];
+  $("#tcard").innerHTML=`<div class="yr">${t.y}</div><h3>${t.f}</h3><p>${tx(t.d)}</p><div class="why"><b>${u().whyLabel}</b> ${tx(t.w)}</div>
+  <div class="tnav"><button class="btn ghost" id="tp" ${ti===0?"disabled":""}>← ${u().prev}</button><button class="btn" id="tn" ${ti===TL.length-1?"disabled":""}>${u().next} →</button></div>`;
+}
+
+/* concepts */
+function renderCon(){
+  $("#cgrid").innerHTML=CON.map(c=>`<button class="flip" aria-pressed="false"><div class="in"><div class="face front"><span class="ic">${c.i}</span><h3>${tx(c.t)}</h3><small>${u().tap}</small></div><div class="face back"><b style="color:var(--doom)">${tx(c.t)}</b><p style="margin:.4em 0 0">${tx(c.b)}</p></div></div></button>`).join("");
+}
+
+/* characters */
+function renderChips(){
+  $("#chips").innerHTML=[["all",u().all]].concat(Object.keys(TEAMS).map(k=>[k,tx(TEAMS[k].n)])).map(([k,n])=>`<button class="chip" data-team="${k}" aria-pressed="${k===team}">${n}</button>`).join("");
+}
+function renderCards(){
+  const q=$("#q").value.trim().toLowerCase();
+  const list=CH.map((c,i)=>[c,i]).filter(([c])=>(team==="all"||c[0]===team)&&(!q||(c[1]+" "+Object.values(c[3]).join(" ")).toLowerCase().includes(q)));
+  $("#ccount").textContent=`${list.length} ${u().shown}`;
+  $("#cards").innerHTML=list.map(([c,i])=>`<button class="ch" data-c="${i}" style="--c:${TEAMS[c[0]].c}"><span class="badge">${c[2]}</span><span><b>${tx(c[3])}</b><small>${esc(c[1])} · ${tx(TEAMS[c[0]].n)}</small></span></button>`).join("");
+}
+function openChar(i){
+  const c=CH[i], m=$("#mbox");
+  m.style.setProperty("--c",TEAMS[c[0]].c);
+  m.innerHTML=`<button class="x" id="mx" aria-label="${u().close}">×</button><span class="badge" style="--c:${TEAMS[c[0]].c}">${c[2]}</span><h3 style="font-size:28px">${tx(c[3])}</h3><small style="color:var(--mute)">${tx(TEAMS[c[0]].n)}</small>
+  <dl><dt>${u().played}</dt><dd>${esc(c[1])}</dd><dt>${u().last}</dt><dd>${esc(c[4])}</dd><dt>${u().know}</dt><dd>${tx(c[5])}</dd></dl>`;
+  $("#modal").classList.add("open"); $("#mx").focus();
+}
+const closeM=()=>$("#modal").classList.remove("open");
+
+/* watchlist */
+function renderWL(){
+  const grp=(k,title)=>`<div><h3>${title}</h3>${WL[k].map(([id,t,n])=>`<label class="${watched[id]?"done":""}"><input type="checkbox" data-w="${id}" ${watched[id]?"checked":""}><span><b>${t}</b><small>${tx(n)}</small></span></label>`).join("")}</div>`;
+  $("#wl").innerHTML=grp("must",u().must)+grp("nice",u().nice);
+  const all=[...WL.must,...WL.nice], d=all.filter(x=>watched[x[0]]).length;
+  $("#pbar").style.width=(d/all.length*100)+"%";
+  $("#ptext").textContent=`${d} / ${all.length} ${u().prog}`;
+}
+
+/* quiz */
+function renderQuiz(){
+  const b=$("#qbox");
+  if(qdone){
+    const r=qs>=8?2:qs>=5?1:0;
+    b.innerHTML=`<div class="big">${qs}/${QZ.length}</div><h3 style="margin-top:12px">${u().res[r]}</h3><button class="btn" id="qa">${u().again}</button>`;return;
+  }
+  const q=QZ[qi], opts=Array.isArray(q.o)?q.o:tx(q.o);
+  b.innerHTML=`<div class="qtop"><span>${u().q} ${qi+1} / ${QZ.length}</span><span>${u().score}: ${qs}</span></div><h3>${tx(q.q)}</h3>
+  <div class="opts">${opts.map((o,i)=>`<button class="opt ${picked!==null?(i===q.a?"ok":i===picked?"no":""):""}" data-o="${i}" ${picked!==null?"disabled":""}>${o}</button>`).join("")}</div>
+  ${picked!==null?`<button class="btn" id="qn">${qi===QZ.length-1?u().seeScore:u().nextQ}</button>`:""}`;
+}
+
+function renderAll(){renderStatic();tick();renderWorlds();renderTL();renderCon();renderChips();renderCards();renderWL();renderQuiz()}
+
+/* ---------- events ---------- */
+document.querySelector(".langs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;L=b.dataset.l;store.set("dd-lang",L);renderAll()});
+$("#orbs").addEventListener("click",e=>{const b=e.target.closest(".orb");if(!b)return;world=+b.dataset.i;renderWorlds()});
+$("#crash").addEventListener("click",()=>{crashed=!crashed;renderWorlds();$("#crash").textContent=crashed?u().uncrash:u().crash});
+$("#tlist").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;ti=+b.dataset.i;renderTL()});
+$("#tcard").addEventListener("click",e=>{if(e.target.id==="tp"&&ti>0)ti--;else if(e.target.id==="tn"&&ti<TL.length-1)ti++;else return;renderTL()});
+$("#cgrid").addEventListener("click",e=>{const b=e.target.closest(".flip");if(b)b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")});
+$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;team=b.dataset.team;renderChips();renderCards()});
+$("#q").addEventListener("input",renderCards);
+$("#cards").addEventListener("click",e=>{const b=e.target.closest(".ch");if(b)openChar(+b.dataset.c)});
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal"||e.target.id==="mx")closeM()});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")closeM();
+  if(e.target.closest&&e.target.closest("#story")){if(e.key==="ArrowRight"&&ti<TL.length-1){ti++;renderTL()}if(e.key==="ArrowLeft"&&ti>0){ti--;renderTL()}}
+});
+$("#wl").addEventListener("change",e=>{const id=e.target.dataset.w;if(!id)return;watched[id]=e.target.checked;store.set("dd-watch",watched);renderWL()});
+$("#qbox").addEventListener("click",e=>{
+  const o=e.target.closest(".opt");
+  if(o&&picked===null){picked=+o.dataset.o;if(picked===QZ[qi].a)qs++;renderQuiz();return}
+  if(e.target.id==="qn"){if(qi===QZ.length-1)qdone=true;else{qi++;picked=null}renderQuiz()}
+  if(e.target.id==="qa"){qi=0;qs=0;picked=null;qdone=false;renderQuiz()}
+});
+
+renderAll(); setInterval(tick,1000);
+}
+</script>
+</body>
+</html>
