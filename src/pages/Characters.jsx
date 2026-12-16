@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom'
 import { useLang } from '../i18n.jsx'
 import { CHARACTERS, LINKS, TEAMS } from '../data.js'
 import Avatar from '../components/Avatar.jsx'
+import { markBroken, usePhoto } from '../photos.js'
 
 const byId = Object.fromEntries(CHARACTERS.map((c) => [c.id, c]))
 
@@ -48,8 +49,8 @@ export default function Characters() {
       <div className="cards">
         {list.map((c, i) => (
           <button key={c.id} className={`card holo-card ${cmp.includes(c.id) ? 'picked' : ''}`} data-tilt="14" style={{ '--c': TEAMS[c.team].color, animationDelay: `${i * 0.02}s` }} onClick={() => click(c)}>
-            <Avatar c={c} />
-            <span><b>{t.chars[c.id][0]}</b><small>{c.actor}</small><small className="teamName">{t.teams[c.team]}</small></span>
+            <Portrait c={c} />
+            <span className="cardText"><b>{t.chars[c.id][0]}</b><small>{c.actor}</small><small className="teamName">{t.teams[c.team]}</small></span>
           </button>
         ))}
       </div>
@@ -72,7 +73,7 @@ export function CharModal({ id, t, onClose, onOpen }) {
     <div className="modal" role="dialog" aria-modal="true" aria-label={name} onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className="mbox dossier rise" style={{ '--c': TEAMS[c.team].color }}>
         <button className="x" onClick={onClose} aria-label={t.ui.close} autoFocus>×</button>
-        <div className="mHead"><Avatar c={c} size={76} /><div><h2>{name}</h2><span className="teamName">{t.teams[c.team]}</span></div></div>
+        <div className="mHead"><Portrait c={c} big /><div><h2>{name}</h2><span className="teamName">{t.teams[c.team]}</span><PhotoCredit c={c} t={t} /></div></div>
         <dl className="dl">
           <dt>{C.played}</dt><dd>{c.actor}</dd>
           <dt>{C.last}</dt><dd>{c.last}</dd>
@@ -138,4 +139,22 @@ function Compare({ ids, t, clear }) {
       )}
     </div>
   )
+}
+
+// Trading-card portrait: the actor's photo, or big initials on the team colour.
+function Portrait({ c, big = false }) {
+  const photo = usePhoto(c.id)
+  return (
+    <span className={`portrait ${big ? 'big' : ''} ${photo ? 'hasPhoto' : ''}`} aria-hidden="true">
+      {photo
+        ? <img src={photo.src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => markBroken(c.id)} />
+        : <b>{c.ini}</b>}
+    </span>
+  )
+}
+
+function PhotoCredit({ c, t }) {
+  const photo = usePhoto(c.id)
+  if (!photo?.credit) return null
+  return <a className="credit" href={photo.credit} target="_blank" rel="noreferrer">{t.ui.photoCredit} ↗</a>
 }

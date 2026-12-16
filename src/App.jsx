@@ -26,6 +26,7 @@ export default function App() {
       <Cosmos />
       <div className="grain" aria-hidden="true" />
       <div className="scrollbar" aria-hidden="true" />
+      <div className="dedication" role="note"><span className="dHeart" aria-hidden="true">✦</span><span className="dText">For Sathish and Divya</span><span className="dHeart" aria-hidden="true">✦</span></div>
       <Header />
       <div className="portal" key={'p' + loc.pathname} aria-hidden="true"><i /><i /></div>
       <main key={loc.pathname} className="page">
@@ -42,7 +43,7 @@ export default function App() {
           <Route path="*" element={<Home />} />
         </Routes>
       </main>
-      <footer className="foot"><div className="wrap"><p>{t.ui.spoiler}</p><p>{t.ui.foot}</p><p className="kbdHint">⌕ <kbd>/</kbd> · <kbd>⌘K</kbd></p></div></footer>
+      <footer className="foot"><div className="wrap"><p>{t.ui.spoiler}</p><p>{t.ui.foot}</p><p>{t.ui.photosNote}</p><p className="kbdHint">⌕ <kbd>/</kbd> · <kbd>⌘K</kbd></p></div></footer>
       <Palette />
       <Cursor />
     </>

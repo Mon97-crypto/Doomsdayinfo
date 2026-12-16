@@ -1,5 +1,7 @@
 export default {
   ui: {
+    photoCredit: 'Actor photo: Wikimedia Commons',
+    photosNote: 'Actor photos load from Wikipedia / Wikimedia Commons under their free licences; tap a profile photo for its credit.',
     palette: 'Jump to a page, lesson, hero or term…',
     search: 'Search',
     doomMode: 'DOOM HAS NOTICED YOU',

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { CHARACTERS, TEAMS } from '../data.js'
+import { markBroken, usePhoto } from '../photos.js'
 
 const PICK = ['thor', 'steve', 'sam', 'yelena', 'reed', 'sue', 'xavier', 'magneto', 'shuri', 'loki', 'bob', 'cyclops']
 
@@ -33,10 +34,15 @@ export default function Orbit({ names }) {
         const c = CHARACTERS.find((x) => x.id === id)
         return (
           <span key={id} ref={(el) => (refs.current[i] = el)} className="orb-item" style={{ '--c': TEAMS[c.team].color }}>
-            <b>{c.ini}</b><small>{names[id][0].split(' / ')[0]}</small>
+            <OrbFace c={c} /><small>{names[id][0].split(' / ')[0]}</small>
           </span>
         )
       })}
     </div>
   )
+}
+
+function OrbFace({ c }) {
+  const photo = usePhoto(c.id)
+  return <b className={photo ? 'hasPhoto' : ''}>{photo ? <img src={photo.small} alt="" decoding="async" referrerPolicy="no-referrer" onError={() => markBroken(c.id)} /> : c.ini}</b>
 }

@@ -595,3 +595,44 @@ main, .page { overflow-x: clip }
 .mask .embers circle:nth-child(odd) { --ex: -10px }
 html.doom-mode .mask .eyes, html.doom-mode .mask .bloom, html.doom-mode .mask .spill, html.doom-mode .mask .embers { filter: hue-rotate(-140deg) saturate(2.4) brightness(1.1) }
 @media (prefers-reduced-motion: reduce) { .mask .eyes, .mask .eyeCore, .mask .bloom, .mask .spill, .mask .embers circle { animation: none } }
+
+/* dedication ribbon */
+.dedication { position: relative; z-index: 41; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 12px 16px 4px; text-align: center }
+.dText { font: 800 clamp(17px, 2.4vw, 24px) "Cinzel", "Anton", serif; letter-spacing: .14em; text-transform: uppercase;
+  background: linear-gradient(100deg, #8a6a2c 0%, #f5dc9a 22%, #d2aa52 40%, #fff3cf 50%, #d2aa52 60%, #f5dc9a 78%, #8a6a2c 100%); background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: goldSheen 5s linear infinite; filter: drop-shadow(0 0 14px rgba(210, 170, 82, .35)) }
+.dHeart { color: var(--brass); font-size: 15px; animation: twinkle 2.4s ease-in-out infinite; text-shadow: 0 0 12px var(--brass) }
+.dHeart:last-child { animation-delay: -1.2s }
+.dedication::after { content: ""; position: absolute; left: 50%; bottom: 0; width: min(420px, 70%); height: 1px; translate: -50% 0; background: linear-gradient(90deg, transparent, rgba(210, 170, 82, .7), transparent) }
+@keyframes goldSheen { to { background-position: -220% 0 } }
+@keyframes twinkle { 50% { opacity: .35; scale: .75 } }
+@media (max-width: 560px) { .dText { letter-spacing: .08em } .dedication { gap: 8px; padding-top: 10px } }
+
+/* real photos inside round avatars + orbit */
+.avatar { overflow: hidden }
+.avatar img, .orb-item b img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; border-radius: 50% }
+.avatar.hasPhoto, .orb-item b.hasPhoto { background: #0b120e; box-shadow: 0 0 0 2px var(--c), 0 0 0 4px rgba(0, 0, 0, .45), 0 0 18px -2px var(--c) }
+.orb-item b { overflow: hidden }
+
+/* character trading cards */
+.cards { grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)) !important; gap: 16px }
+.card.holo-card { flex-direction: column; align-items: stretch; gap: 0; padding: 0; border-radius: 18px; border-color: color-mix(in srgb, var(--c) 35%, transparent) }
+.card.holo-card::before { inset: auto 0 0 0; width: auto; height: 3px; z-index: 3; opacity: 1; box-shadow: 0 0 14px var(--c) }
+.portrait { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 5; overflow: hidden; background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--c) 55%, #000), #070b09 75%) }
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; filter: saturate(.9) contrast(1.05); transition: transform .5s cubic-bezier(.2, .7, .2, 1), filter .4s }
+.portrait b { font: 400 56px "Anton", sans-serif; color: color-mix(in srgb, var(--c) 80%, #fff); text-shadow: 0 0 30px var(--c); opacity: .9 }
+.portrait::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 45%, rgba(5, 9, 7, .55) 75%, rgba(5, 9, 7, .95)), linear-gradient(0deg, color-mix(in srgb, var(--c) 22%, transparent), transparent 40%); mix-blend-mode: normal }
+.card.holo-card:hover .portrait img { transform: scale(1.07); filter: saturate(1.05) contrast(1.08) }
+.cardText { position: relative; z-index: 2; display: block; margin-top: -58px; padding: 0 14px 14px }
+.cardText b { font: 400 21px/1.1 "Anton", var(--head); letter-spacing: .01em; text-shadow: 0 2px 10px #000 }
+.cardText small { text-shadow: 0 1px 6px #000 }
+.card.holo-card .teamName { color: var(--c); font-weight: 700; margin-top: 2px }
+.holo-card .portrait { transform: translateZ(20px) }
+@media (max-width: 420px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px } .cardText b { font-size: 18px } .cardText { margin-top: -52px; padding: 0 10px 10px } }
+
+/* dossier portrait */
+.mHead .portrait.big { flex: none; width: 128px; border-radius: 16px; box-shadow: 0 0 0 2px var(--c), 0 20px 40px -16px #000, 0 0 30px -8px var(--c); animation: none }
+.mHead .portrait.big b { font-size: 44px }
+.credit { display: table; margin-top: 8px; font-size: 12.5px; color: var(--mute); text-decoration: none; border-bottom: 1px dotted currentColor }
+.credit:hover { color: var(--doom) }
+@media (max-width: 480px) { .mHead .portrait.big { width: 96px } .mHead h2 { font-size: 24px } }
