@@ -12,9 +12,17 @@ export default function Countdown() {
   return (
     <>
       <div className="count" role="timer">
-        {v.map((n, i) => <div key={i}><b>{String(n).padStart(2, '0')}</b><small>{t.ui.cd[i]}</small></div>)}
+        {v.map((n, i) => {
+          const s = String(n).padStart(2, '0')
+          return (
+            <div key={i} className="flap">
+              <span className="digits">{[...s].map((d, j) => <b key={j + d} className="dg">{d}</b>)}</span>
+              <small>{t.ui.cd[i]}</small>
+            </div>
+          )
+        })}
       </div>
-      <p className="when">{t.ui.when}</p>
+      <p className="when"><span className="live" />{t.ui.when}</p>
     </>
   )
 }

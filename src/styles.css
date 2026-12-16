@@ -341,3 +341,239 @@ nav.scroll a.active { color: #03140a; background: var(--doom) }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important }
 }
+
+/* =====================================================================
+   V3 — "Living multiverse" layer. Overrides the calmer base above.
+   ===================================================================== */
+@keyframes rise { from { opacity: 0; translate: 0 18px } }
+@keyframes pageIn { from { opacity: 0; translate: 0 12px; filter: blur(6px) } }
+body { background: radial-gradient(ellipse 120% 80% at 50% -10%, #0b1d12, var(--bg) 60%) fixed var(--bg); padding-bottom: 0 }
+main, .foot { position: relative }
+
+/* living background */
+.cosmos-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none }
+.cosmos-bg canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+.neb { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; animation: drift 34s ease-in-out infinite alternate }
+.n1 { width: 55vmax; height: 55vmax; left: -15vmax; top: -20vmax; background: radial-gradient(circle, rgba(31, 135, 77, .55), transparent 65%) }
+.n2 { width: 45vmax; height: 45vmax; right: -18vmax; top: 30vh; background: radial-gradient(circle, rgba(210, 170, 82, .22), transparent 65%); animation-duration: 42s }
+.n3 { width: 50vmax; height: 50vmax; left: 25vw; bottom: -30vmax; background: radial-gradient(circle, rgba(20, 90, 140, .25), transparent 65%); animation-duration: 50s }
+@keyframes drift { 50% { transform: translate(6vw, 4vh) scale(1.08) } 100% { transform: translate(-4vw, 8vh) scale(.95) } }
+.glyph { position: absolute; font-family: "Anton", serif; color: transparent; -webkit-text-stroke: 1px rgba(53, 224, 122, .32); animation: floaty 16s ease-in-out infinite; text-shadow: 0 0 30px rgba(53, 224, 122, .15) }
+.glyph.d1 { translate: 0 calc(var(--scroll, 0) * -0.05px) }
+.glyph.d2 { translate: 0 calc(var(--scroll, 0) * -0.12px); -webkit-text-stroke-color: rgba(210, 170, 82, .3) }
+.glyph.d3 { translate: 0 calc(var(--scroll, 0) * -0.22px); opacity: .7 }
+@keyframes floaty { 0%, 100% { transform: translateY(0) rotate(0) } 33% { transform: translateY(-26px) rotate(8deg) } 66% { transform: translateY(14px) rotate(-6deg) } }
+.halo { position: absolute; border-radius: 50%; border: 1px solid rgba(53, 224, 122, .16); box-shadow: 0 0 60px rgba(53, 224, 122, .06) inset }
+.halo.h1 { width: 420px; height: 420px; left: -160px; top: 55vh; animation: halo 26s linear infinite; translate: 0 calc(var(--scroll, 0) * -0.08px) }
+.halo.h2 { width: 300px; height: 300px; right: -90px; top: 12vh; border-color: rgba(210, 170, 82, .16); animation: halo 34s linear infinite reverse }
+@keyframes halo { from { transform: rotateX(68deg) rotateZ(0) } to { transform: rotateX(68deg) rotateZ(360deg) } }
+
+.scrollbar { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 210; transform-origin: left; transform: scaleX(var(--scroll-p, 0)); background: linear-gradient(90deg, var(--doom2), var(--doom), var(--brass)); box-shadow: 0 0 12px var(--doom) }
+.portal { position: fixed; inset: 0; z-index: 90; pointer-events: none; display: grid; place-items: center }
+.portal i { position: absolute; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--doom); box-shadow: 0 0 40px var(--doom), inset 0 0 30px var(--doom); animation: portal .9s cubic-bezier(.2, .7, .2, 1) forwards; opacity: 0 }
+.portal i + i { border-color: var(--brass); box-shadow: 0 0 40px var(--brass); animation-delay: .08s }
+@keyframes portal { 0% { transform: scale(0); opacity: 1 } 100% { transform: scale(55); opacity: 0 } }
+
+/* cursor */
+html.has-cursor body, html.has-cursor a, html.has-cursor button, html.has-cursor label, html.has-cursor .uni, html.has-cursor .node, html.has-cursor .mask { cursor: none }
+.cur-ring, .cur-dot { position: fixed; top: 0; left: 0; z-index: 300; pointer-events: none; border-radius: 50% }
+.cur-ring { width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 1.5px solid rgba(53, 224, 122, .8); box-shadow: 0 0 18px rgba(53, 224, 122, .4); transition: width .2s, height .2s, margin .2s, background .2s, border-color .2s }
+.cur-ring.hot { width: 62px; height: 62px; margin: -31px 0 0 -31px; background: rgba(53, 224, 122, .08); border-color: var(--brass) }
+.cur-ring.press { width: 26px; height: 26px; margin: -13px 0 0 -13px }
+.cur-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: #eafff1; box-shadow: 0 0 10px var(--doom) }
+
+/* floating glass header + dock */
+.top { position: sticky; top: 12px; z-index: 40; width: calc(100% - 24px); max-width: 1290px; margin: 12px auto 0; background: rgba(8, 14, 10, .58); backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5); border: 1px solid rgba(53, 224, 122, .18); border-radius: 22px; box-shadow: 0 18px 50px -18px rgba(0, 0, 0, .8), inset 0 1px rgba(255, 255, 255, .06) }
+.bar { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 16px; max-width: none }
+.brand { margin-right: 6px }
+.sigil { position: relative; width: 22px; height: 22px; display: grid; place-items: center; border: 1.5px solid var(--doom); transform: rotate(45deg); border-radius: 5px; animation: sig 8s linear infinite }
+.sigil i { width: 7px; height: 7px; border-radius: 50%; background: var(--doom); box-shadow: 0 0 12px var(--doom), 0 0 24px var(--doom) }
+@keyframes sig { to { transform: rotate(405deg) } }
+.deskNav { display: flex; gap: 2px; margin-right: auto; flex-wrap: nowrap }
+.deskNav a { position: relative; color: var(--mute); text-decoration: none; font-weight: 600; font-size: 14.5px; padding: 8px 11px; border-radius: 12px; white-space: nowrap; transition: color .2s, background .2s }
+.deskNav a:hover { color: var(--ink); background: rgba(255, 255, 255, .04) }
+.deskNav a.active { color: var(--doom); background: rgba(53, 224, 122, .1) }
+.deskNav a.active::after { content: ""; position: absolute; left: 30%; right: 30%; bottom: 2px; height: 2px; border-radius: 2px; background: var(--doom); box-shadow: 0 0 10px var(--doom) }
+.searchBtn { display: flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px; min-height: 40px; color: var(--mute) }
+.searchBtn span { font-size: 20px; line-height: 1 }
+kbd { white-space: nowrap; font: 600 12px var(--body); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 1px 6px; color: var(--mute); background: rgba(0, 0, 0, .3) }
+.readyPill { flex: none }
+.dock { display: none }
+@media (max-width: 1260px) {
+  .deskNav { display: none }
+  .brand { margin-right: auto }
+  .dock { display: flex; position: fixed; z-index: 45; bottom: 12px; left: 50%; translate: -50% 0; max-width: calc(100% - 16px); overflow-x: auto; scrollbar-width: none; gap: 2px; padding: 6px; background: rgba(8, 14, 10, .72); backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5); border: 1px solid rgba(53, 224, 122, .2); border-radius: 22px; box-shadow: 0 20px 50px -10px rgba(0, 0, 0, .9) }
+  .dock::-webkit-scrollbar { display: none }
+  .dock a { flex: none; display: grid; justify-items: center; gap: 1px; min-width: 62px; padding: 6px 8px; border-radius: 16px; color: var(--mute); text-decoration: none; transition: background .2s, color .2s }
+  .dock .di { font-size: 19px; line-height: 1.2 }
+  .dock small { font-size: 11px; font-weight: 600; white-space: nowrap }
+  .dock a.active { color: #03140a; background: var(--doom); box-shadow: 0 0 22px rgba(53, 224, 122, .5) }
+  body { padding-bottom: 92px }
+}
+@media (max-width: 640px) { .searchBtn kbd { display: none } .brand { font-size: 18px } .langs button { padding: 6px 9px } }
+@media (max-width: 420px) { .brand2, .brand > :not(.sigil) { } .brand { font-size: 0 } .brand .sigil { font-size: 16px } }
+
+/* buttons: magnetic + glow */
+.btn { transform: translate(var(--tx, 0), var(--ty, 0)); transition: transform .25s cubic-bezier(.2, .7, .2, 1), box-shadow .25s, background .2s }
+.btn:hover:not(:disabled) { transform: translate(var(--tx, 0), var(--ty, 0)) }
+.btn.glow { position: relative; isolation: isolate; animation: btnGlow 2.8s ease-in-out infinite }
+@keyframes btnGlow { 50% { box-shadow: 0 0 0 6px rgba(53, 224, 122, .12), 0 0 40px rgba(53, 224, 122, .45) } }
+
+/* tilt + glare */
+[data-tilt] { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .45s cubic-bezier(.2, .7, .2, 1), translate .3s, border-color .25s, box-shadow .3s; will-change: transform }
+[data-tilt].tilting { transition: transform .08s linear, translate .3s, border-color .25s, box-shadow .3s }
+.feature, .tip, .stat, .lessonCard, .glossary > div, .slide { position: relative; overflow: hidden }
+.tip::after, .stat::after, .lessonCard::after, .glossary > div::after, .slide::after, .feature::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(220, 255, 235, .16), transparent 45%); opacity: 0; transition: opacity .3s; width: auto; height: auto }
+[data-tilt].tilting::after { opacity: 1 }
+.card:hover, .feature:hover { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); translate: 0 -5px; box-shadow: 0 24px 50px -24px var(--c, rgba(53, 224, 122, .6)) }
+.lessonCard:hover { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); translate: 6px 0 }
+
+/* holographic character cards */
+.holo-card { background: linear-gradient(150deg, rgba(25, 38, 30, .9), rgba(11, 18, 14, .92)); backdrop-filter: blur(6px) }
+.holo-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .35s; mix-blend-mode: color-dodge;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .28), transparent 40%), linear-gradient(115deg, transparent 15%, rgba(53, 224, 122, .35) 30%, rgba(95, 182, 255, .35) 45%, rgba(255, 204, 51, .3) 60%, rgba(255, 122, 168, .3) 72%, transparent 88%);
+  background-size: 100% 100%, 260% 260%; background-position: center, var(--mx, 50%) var(--my, 50%) }
+.holo-card:hover::after, .holo-card.tilting::after { opacity: .9 }
+.holo-card .avatar { transform: translateZ(30px) }
+
+/* glassier panels */
+.panel, .stat, .lessonCard, .stopHead, .glossary > div, .wlItem, .tip, .facts div, .count div { background: linear-gradient(160deg, rgba(22, 34, 27, .78), rgba(12, 19, 15, .72)); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px) }
+.panel { box-shadow: 0 30px 60px -40px rgba(0, 0, 0, .9), inset 0 1px rgba(255, 255, 255, .04) }
+
+/* reveal on scroll */
+.reveal { opacity: 0; translate: 0 26px; transition: opacity .7s cubic-bezier(.2, .7, .2, 1), translate .7s cubic-bezier(.2, .7, .2, 1), transform .45s cubic-bezier(.2, .7, .2, 1), border-color .25s, box-shadow .3s }
+.reveal.in { opacity: 1; translate: 0 0 }
+.reveal.in.card:hover, .reveal.in.feature:hover { translate: 0 -5px }
+
+/* echo page titles */
+.pageTitle { position: relative; isolation: isolate }
+.pageTitle::before { content: attr(data-text); position: absolute; z-index: -1; left: -.05em; top: -.62em; font-size: 1.85em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px rgba(53, 224, 122, .13); text-shadow: none; pointer-events: none; translate: calc(var(--scroll, 0) * -0.25px) 0 }
+
+/* hero */
+.hero { background: radial-gradient(ellipse 50% 60% at 76% 42%, rgba(53, 224, 122, .2), transparent 70%); padding-top: 26px; overflow: visible }
+.heroGrid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) }
+.signal { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 10px; border-radius: 99px; border: 1px solid rgba(210, 170, 82, .35); background: rgba(210, 170, 82, .07); color: var(--brass); font-weight: 700; font-size: 14px; margin: 0 0 18px }
+.live { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--fire); box-shadow: 0 0 0 0 rgba(255, 90, 54, .7); animation: live 1.6s infinite; margin-right: 8px; vertical-align: middle }
+.signal .live { margin: 0 }
+@keyframes live { 70% { box-shadow: 0 0 0 10px rgba(255, 90, 54, 0) } 100% { box-shadow: 0 0 0 0 rgba(255, 90, 54, 0) } }
+.hero h1 { font-size: clamp(50px, 8vw, 108px) }
+.hero h1 .glitch { color: var(--doom); text-shadow: 0 0 60px rgba(53, 224, 122, .35) }
+.glitch { position: relative; display: inline-block }
+.glitch::before, .glitch::after { content: attr(data-text); position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen }
+.glitch::before { color: #ff3d6e; animation: gl1 5s infinite steps(1) }
+.glitch::after { color: #4fd8ff; animation: gl2 5s infinite steps(1) }
+@keyframes gl1 { 0%, 88%, 100% { clip-path: inset(100% 0 0 0); translate: 0 } 89% { clip-path: inset(10% 0 60% 0); translate: -6px 0 } 91% { clip-path: inset(50% 0 20% 0); translate: 5px 0 } 93% { clip-path: inset(80% 0 5% 0); translate: -3px 0 } 95% { clip-path: inset(100% 0 0 0) } }
+@keyframes gl2 { 0%, 88%, 100% { clip-path: inset(100% 0 0 0); translate: 0 } 90% { clip-path: inset(30% 0 40% 0); translate: 6px 0 } 92% { clip-path: inset(70% 0 10% 0); translate: -5px 0 } 94% { clip-path: inset(5% 0 85% 0); translate: 3px 0 } 96% { clip-path: inset(100% 0 0 0) } }
+.heroArt { position: relative; container-type: inline-size; aspect-ratio: 1; max-width: 620px; width: 100%; justify-self: center }
+.runes { position: absolute; inset: 0; width: 100%; height: 100% }
+.runes text { font-family: "Anton", sans-serif; font-size: 15px; letter-spacing: 6px; fill: rgba(53, 224, 122, .55) }
+.runes text.small { font-size: 13px; fill: rgba(210, 170, 82, .5); letter-spacing: 8px }
+.runes .rc { fill: none; stroke: rgba(53, 224, 122, .18); stroke-width: 1 }
+.runes .rc.dash { stroke: rgba(210, 170, 82, .25); stroke-dasharray: 2 10 }
+.spinA, .spinB { transform-box: view-box; transform-origin: 250px 250px; animation: spin 70s linear infinite }
+.spinB { animation-direction: reverse; animation-duration: 90s }
+.maskWrap { position: absolute; inset: 15% 20% 9%; z-index: 3 }
+.maskWrap .mask { cursor: pointer }
+.orbit { position: absolute; inset: 0; pointer-events: none }
+.orb-item { position: absolute; left: 50%; top: 56%; display: grid; justify-items: center; gap: 4px; will-change: transform }
+.orb-item b { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; font: 400 20px "Anton", sans-serif; color: #04100a; background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .75), transparent 50%), var(--c); box-shadow: 0 0 0 3px rgba(0, 0, 0, .45), 0 0 26px -2px var(--c) }
+.orb-item small { font-size: 13px; font-weight: 700; color: var(--ink); text-shadow: 0 2px 8px #000; white-space: nowrap }
+.holo { position: absolute; z-index: 7; display: grid; padding: 10px 14px; border-radius: 14px; font: 400 18px "Anton", sans-serif; letter-spacing: .03em; color: var(--ink); background: rgba(10, 20, 14, .55); backdrop-filter: blur(10px); border: 1px solid rgba(53, 224, 122, .35); box-shadow: 0 0 30px -8px rgba(53, 224, 122, .5), inset 0 1px rgba(255, 255, 255, .08); animation: bob 6s ease-in-out infinite; overflow: hidden }
+.holo small { font: 600 12px var(--body); color: var(--mute); letter-spacing: 0 }
+.holo::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(53, 224, 122, .06) 0 1px, transparent 1px 4px); pointer-events: none }
+.hA { left: -2%; top: 14% } .hB { right: -2%; top: 30%; animation-delay: -2s; border-color: rgba(95, 182, 255, .45) } .hC { left: 6%; bottom: 10%; animation-delay: -4s }
+.holo.warn { color: var(--fire); border-color: rgba(255, 90, 54, .5); box-shadow: 0 0 30px -6px rgba(255, 90, 54, .6) }
+@keyframes bob { 50% { translate: 0 -14px } }
+@media (max-width: 860px) { .heroArt { max-width: 440px; order: -1 } .hA { left: 0 } .hB { right: 0 } .orb-item b { width: 44px; height: 44px; font-size: 16px } .orb-item small { font-size: 11px } }
+.count { gap: 12px; max-width: 520px; perspective: 600px }
+.flap { display: grid; justify-items: center; gap: 4px; padding: 12px 6px 8px !important; border-radius: 14px !important }
+.digits { display: flex; gap: 4px }
+.dg { position: relative; display: grid; place-items: center; width: .72em; height: 1.18em; font: 400 clamp(30px, 4.6vw, 46px) "Anton", sans-serif; color: var(--doom); border-radius: 8px; background: linear-gradient(#17261d 50%, #101b14 50%); box-shadow: inset 0 -2px rgba(0, 0, 0, .5), 0 6px 14px -6px #000; text-shadow: 0 0 18px rgba(53, 224, 122, .55); animation: flip .45s cubic-bezier(.2, .7, .2, 1); transform-origin: 50% 100% }
+.dg::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0, 0, 0, .7) }
+@keyframes flip { from { transform: rotateX(80deg); filter: brightness(1.8) } }
+.ticker { position: relative; overflow: hidden; margin: 30px 0 0; padding: 14px 0; border-block: 1px solid rgba(53, 224, 122, .18); background: rgba(4, 10, 6, .5); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); rotate: -1.2deg }
+.track { display: flex; width: max-content; animation: marquee 70s linear infinite }
+.track span { display: flex }
+.track em { font: 400 26px "Anton", var(--head); font-style: normal; padding: 0 6px; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px rgba(232, 239, 233, .55) }
+.track em:nth-child(3n) { color: var(--doom); -webkit-text-stroke: 0 }
+.track i { font-style: normal; color: var(--brass); margin-left: 14px; -webkit-text-stroke: 0 }
+@keyframes marquee { to { transform: translateX(-50%) } }
+.ticker:hover .track { animation-play-state: paused }
+
+/* home sections */
+.readyCore { position: relative; display: grid; place-items: center; width: 190px; height: 190px }
+.readyCore::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, transparent, rgba(53, 224, 122, .55), transparent 40%, rgba(210, 170, 82, .4), transparent 75%); animation: spin 6s linear infinite; mask: radial-gradient(circle, transparent 60%, #000 61%, #000 70%, transparent 71%); -webkit-mask: radial-gradient(circle, transparent 60%, #000 61%, #000 70%, transparent 71%) }
+.bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(190px, auto); gap: 16px; grid-auto-flow: dense }
+.bento .f-academy { grid-column: span 2; grid-row: span 2 }
+.bento .f-multiverse, .bento .f-watch { grid-column: span 2 }
+.bento .f-academy h3 { font-size: clamp(34px, 4vw, 52px) }
+.bento .f-academy .fIcon { width: 90px; height: 90px; font-size: 44px; border-radius: 24px }
+.bento .f-academy::before { content: "∞"; position: absolute; right: -20px; bottom: -80px; font: 400 320px "Anton", sans-serif; color: transparent; -webkit-text-stroke: 1px rgba(53, 224, 122, .14); animation: floaty 14s ease-in-out infinite; pointer-events: none }
+.bento .f-multiverse { background: radial-gradient(circle at 85% 50%, rgba(95, 182, 255, .18), transparent 45%), radial-gradient(circle at 70% 50%, rgba(53, 224, 122, .18), transparent 40%), linear-gradient(160deg, #13211a, #0b120e) }
+.bento .f-watch { background: radial-gradient(circle at 90% 20%, rgba(210, 170, 82, .2), transparent 45%), linear-gradient(160deg, #13211a, #0b120e) }
+@media (max-width: 900px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)) } .bento .f-academy { grid-row: span 1 } }
+@media (max-width: 560px) { .bento { grid-template-columns: minmax(0, 1fr) } .bento > * { grid-column: auto !important } }
+.feature { border-color: rgba(53, 224, 122, .16) }
+.fIcon { box-shadow: 0 0 24px -6px rgba(53, 224, 122, .6); transform: translateZ(40px) }
+
+/* lessons & slides */
+.slide { background: radial-gradient(ellipse 80% 90% at 100% 0, rgba(53, 224, 122, .16), transparent 60%), linear-gradient(160deg, rgba(25, 40, 31, .9), rgba(11, 18, 14, .9)); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .9), 0 0 0 1px rgba(53, 224, 122, .12) }
+.slide::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .018) 0 1px, transparent 1px 3px) }
+.steps i.on { background: linear-gradient(90deg, var(--doom2), var(--doom)) }
+.lIcon { box-shadow: 0 0 24px -8px rgba(53, 224, 122, .7); animation: floaty 9s ease-in-out infinite }
+
+/* dossier modal */
+.modal { background: radial-gradient(circle at 50% 40%, rgba(15, 60, 34, .55), rgba(0, 0, 0, .82)) }
+.dossier { background: linear-gradient(165deg, rgba(20, 32, 25, .96), rgba(8, 13, 10, .97)); box-shadow: 0 0 0 1px rgba(53, 224, 122, .1), 0 40px 120px -20px #000, 0 0 80px -30px var(--c); animation: dossier .55s cubic-bezier(.2, .9, .25, 1) both }
+.dossier::before { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: repeating-linear-gradient(0deg, rgba(53, 224, 122, .035) 0 1px, transparent 1px 4px), linear-gradient(180deg, rgba(53, 224, 122, .1), transparent 30%); background-size: 100% 100%, 100% 200%; animation: scan 4s linear infinite }
+@keyframes scan { from { background-position: 0 0, 0 -100% } to { background-position: 0 0, 0 100% } }
+@keyframes dossier { from { opacity: 0; transform: perspective(900px) rotateX(18deg) scale(.92); translate: 0 30px } }
+.mHead .avatar { animation: floaty 7s ease-in-out infinite }
+
+/* palette */
+.palette { position: fixed; inset: 0; z-index: 250; background: rgba(0, 0, 0, .6); backdrop-filter: blur(6px); display: grid; justify-items: center; align-items: start; padding: 12vh 16px 16px; animation: pageIn .2s both }
+.pbox { width: 100%; max-width: 640px; background: rgba(12, 20, 15, .92); border: 1px solid rgba(53, 224, 122, .3); border-radius: 20px; box-shadow: 0 40px 120px -20px #000, 0 0 60px -20px rgba(53, 224, 122, .5); overflow: hidden }
+.pin { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line) }
+.pin span { font-size: 24px; color: var(--doom) }
+.pin input { flex: 1; background: none; border: 0; outline: 0; color: var(--ink); font: 18px var(--body); min-height: 36px }
+.pbox ul { list-style: none; margin: 0; padding: 8px; max-height: 56vh; overflow: auto }
+.pbox li button { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; background: none; border: 0; border-radius: 12px; padding: 9px 10px; min-height: 48px }
+.pbox li button.on { background: rgba(53, 224, 122, .12) }
+.pic { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: rgba(53, 224, 122, .12); color: var(--doom); font: 400 14px "Anton", sans-serif }
+.pt { display: grid }
+.pt small { color: var(--mute); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.kbdHint { opacity: .7 }
+
+/* sparks + doom mode */
+.spark { position: fixed; z-index: 280; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); border-radius: 50%; pointer-events: none; background: radial-gradient(circle, #fff, var(--c) 45%, transparent 70%); box-shadow: 0 0 12px var(--c); animation: spark 1s cubic-bezier(.15, .7, .3, 1) forwards }
+@keyframes spark { to { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0 } }
+html.doom-mode main, html.doom-mode .top { animation: quake .09s linear 14 }
+html.doom-mode .cosmos-bg { filter: hue-rotate(-90deg) saturate(2) }
+@keyframes quake { 25% { translate: 4px -3px } 50% { translate: -4px 2px } 75% { translate: 2px 4px } }
+.doomOverlay { position: fixed; inset: 0; z-index: 260; display: grid; place-items: center; pointer-events: none; background: radial-gradient(circle, rgba(53, 224, 122, .18), rgba(0, 0, 0, .75) 70%); animation: doomFade 3.6s ease both }
+.doomOverlay .glitch { font: 400 clamp(40px, 9vw, 120px) var(--head); color: var(--doom); text-align: center; padding: 0 16px; text-shadow: 0 0 60px var(--doom) }
+.doomOverlay .glitch::before { animation-duration: .9s } .doomOverlay .glitch::after { animation-duration: .7s }
+@keyframes doomFade { 0% { opacity: 0 } 10%, 80% { opacity: 1 } 100% { opacity: 0 } }
+
+/* misc glow-ups */
+.stopHead { border-color: rgba(53, 224, 122, .14) }
+.road::before { box-shadow: 0 0 16px rgba(53, 224, 122, .5) }
+.cosmos { box-shadow: 0 40px 80px -40px #000, 0 0 0 1px rgba(53, 224, 122, .12) }
+.chip { backdrop-filter: blur(6px); background: rgba(15, 23, 18, .7) }
+.tabs { backdrop-filter: blur(8px); background: rgba(15, 23, 18, .7) }
+.flash .front, .flash .back { box-shadow: 0 30px 60px -30px #000 }
+.flash .front::after { content: ""; position: absolute; inset: 14px; border: 1px dashed rgba(53, 224, 122, .2); border-radius: 14px; pointer-events: none }
+.foot { background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .5)) }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; translate: none }
+  .cur-ring, .cur-dot { display: none }
+}
+@media (max-width: 860px) {
+  .heroGrid { grid-template-columns: minmax(0, 1fr) }
+  .heroArt { order: -1; max-width: min(440px, 100%); margin: 0 auto }
+  .hero h1 { font-size: clamp(44px, 13vw, 72px) }
+  .hero { overflow: hidden }
+  .pageTitle::before { font-size: 1.4em }
+}
+main, .page { overflow-x: clip }

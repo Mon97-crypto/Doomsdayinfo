@@ -2,21 +2,24 @@ import { useEffect, useState } from 'react'
 import { useLang } from '../i18n.jsx'
 import { useStored, K } from '../store.js'
 import { QUIZ_ANSWERS } from '../data.js'
+import { useLocation } from 'react-router-dom'
+import { burst } from '../fx.js'
 
 export default function Practice() {
   const { t } = useLang()
   const P = t.practice
-  const [tab, setTab] = useState('flash')
+  const loc = useLocation()
+  const [tab, setTab] = useState(loc.state?.tab || 'flash')
   return (
     <section className="wrap section">
-      <h1 className="pageTitle">{P.title}</h1>
+      <h1 className="pageTitle" data-text={P.title}>{P.title}</h1>
       <p className="lede">{P.lede}</p>
       <div className="tabs" role="tablist">
         {['flash', 'quiz', 'glossary'].map((k) => <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>{P[k]}</button>)}
       </div>
       {tab === 'flash' && <Flash t={t} />}
       {tab === 'quiz' && <Quiz t={t} />}
-      {tab === 'glossary' && <Glossary t={t} />}
+      {tab === 'glossary' && <Glossary t={t} initial={loc.state?.q || ''} />}
     </section>
   )
 }
@@ -28,8 +31,9 @@ function Flash({ t }) {
   const [queue, setQueue] = useState(() => G.map((_, i) => i).filter((i) => !known.includes(i)))
   const [flip, setFlip] = useState(false)
   const cur = queue[0]
-  const answer = (ok) => {
+  const answer = (ok, e) => {
     setFlip(false)
+    if (ok && e) burst(e.clientX, e.clientY, { count: 18 })
     if (ok) { setKnown((k) => (k.includes(cur) ? k : [...k, cur])); setQueue((q) => q.slice(1)) }
     else setQueue((q) => [...q.slice(1), q[0]])
   }
@@ -48,8 +52,8 @@ function Flash({ t }) {
             </span>
           </button>
           <div className="flashBtns">
-            <button className="btn ghost" onClick={() => answer(false)}>↺ {P.again}</button>
-            <button className="btn" onClick={() => answer(true)}>✓ {P.know}</button>
+            <button className="btn ghost" onClick={(e) => answer(false, e)}>↺ {P.again}</button>
+            <button className="btn" onClick={(e) => answer(true, e)}>✓ {P.know}</button>
           </div>
         </>
       )}
@@ -69,7 +73,7 @@ function Quiz({ t }) {
   const begin = (n) => { setOrder(shuffle(t.quiz.map((_, k) => k)).slice(0, n)); setI(0); setScore(0); setPick(null) }
   const done = order && i >= order.length
   const pct = order ? Math.round((score / order.length) * 100) : 0
-  useEffect(() => { if (done && pct > best) setBest(pct) }, [done]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (done && pct > best) setBest(pct); if (done && pct >= 80) burst(window.innerWidth / 2, window.innerHeight / 2, { count: 80, spread: 400 }) }, [done]) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!order) {
     return (
@@ -93,7 +97,7 @@ function Quiz({ t }) {
   const qi = order[i]
   const [q, opts, why] = t.quiz[qi]
   const ans = QUIZ_ANSWERS[qi]
-  const choose = (k) => { if (pick !== null) return; setPick(k); if (k === ans) setScore((s) => s + 1) }
+  const choose = (k, e) => { if (pick !== null) return; setPick(k); if (k === ans) { setScore((s) => s + 1); burst(e.clientX, e.clientY, { count: 30 }) } }
   return (
     <div className="panel quiz rise" key={i}>
       <div className="qTop"><span>{P.q} {i + 1} / {order.length}</span><span>{P.score}: {score}</span></div>
@@ -101,7 +105,7 @@ function Quiz({ t }) {
       <h3>{q}</h3>
       <div className="opts">
         {opts.map((o, k) => (
-          <button key={k} className={`opt ${pick !== null ? (k === ans ? 'ok' : k === pick ? 'no' : '') : ''}`} disabled={pick !== null} onClick={() => choose(k)}>{o}</button>
+          <button key={k} className={`opt ${pick !== null ? (k === ans ? 'ok' : k === pick ? 'no' : '') : ''}`} disabled={pick !== null} onClick={(e) => choose(k, e)}>{o}</button>
         ))}
       </div>
       {pick !== null && (
@@ -114,14 +118,14 @@ function Quiz({ t }) {
   )
 }
 
-function Glossary({ t }) {
-  const [q, setQ] = useState('')
+function Glossary({ t, initial }) {
+  const [q, setQ] = useState(initial)
   const s = q.trim().toLowerCase()
   const list = t.glossary.filter(([a, b]) => !s || (a + ' ' + b).toLowerCase().includes(s))
   return (
     <>
       <input className="search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.practice.search} aria-label={t.practice.search} />
-      <dl className="glossary">{list.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+      <dl className="glossary">{list.map(([a, b]) => <div key={a} data-tilt="6"><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
     </>
   )
 }

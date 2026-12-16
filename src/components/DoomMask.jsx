@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 // The armoured mask; its eyes follow the pointer.
-export default function DoomMask() {
+export default function DoomMask({ onClick }) {
   const ref = useRef(null)
   const [look, setLook] = useState({ x: 0, y: 0 })
   useEffect(() => {
@@ -18,7 +18,7 @@ export default function DoomMask() {
   }, [])
   const ex = look.x * 10, ey = look.y * 4
   return (
-    <svg ref={ref} className="mask" viewBox="0 0 400 440" aria-hidden="true" style={{ '--tilt-x': `${look.y * -4}deg`, '--tilt-y': `${look.x * 6}deg` }}>
+    <svg ref={ref} className="mask" viewBox="0 0 400 440" aria-hidden="true" onClick={onClick} style={{ '--tilt-x': `${look.y * -4}deg`, '--tilt-y': `${look.x * 6}deg` }}>
       <defs>
         <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#dfe7e2" /><stop offset=".45" stopColor="#87948d" /><stop offset="1" stopColor="#262f2b" /></linearGradient>
         <linearGradient id="hood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#23874d" /><stop offset="1" stopColor="#04180c" /></linearGradient>

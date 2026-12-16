@@ -1,5 +1,9 @@
 export default {
   ui: {
+    palette: 'Jump to a page, lesson, hero or term…',
+    search: 'Search',
+    doomMode: 'DOOM HAS NOTICED YOU',
+    transmission: 'Incoming transmission',
     brand: 'DOOMSDAY · BRIEFING',
     nav: { home: 'Home', academy: 'Academy', multiverse: 'Multiverse lab', timeline: 'Timeline', characters: 'Characters', web: 'Connections', practice: 'Practice', watch: 'Watch plan' },
     ready: 'Ready',

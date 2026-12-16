@@ -22,7 +22,7 @@ export default function Watch() {
   const total = plan.reduce((s, w) => s + w.min, 0)
   return (
     <section className="wrap section">
-      <h1 className="pageTitle">{T.title}</h1>
+      <h1 className="pageTitle" data-text={T.title}>{T.title}</h1>
       <p className="lede">{T.lede}</p>
       <div className="watchGrid">
         <div className="panel">
@@ -43,7 +43,7 @@ export default function Watch() {
             <div key={p} className="wlGroup">
               <h4 className={`tag t${p}`}>{T.pri[p]}</h4>
               {WATCH.filter((w) => w.pri === p).map((w) => (
-                <label key={w.id} className={`wlItem ${seen[w.id] ? 'done' : ''}`}>
+                <label key={w.id} className={`wlItem reveal ${seen[w.id] ? 'done' : ''}`}>
                   <input type="checkbox" checked={!!seen[w.id]} onChange={(e) => setSeen({ ...seen, [w.id]: e.target.checked })} />
                   <span><b>{w.title}</b><small>{fmt(w.min)} · {T.notes[w.id]}</small></span>
                 </label>

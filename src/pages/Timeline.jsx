@@ -10,7 +10,7 @@ export default function Timeline() {
   const list = TIMELINE.filter((x) => !tier || x.tier === tier)
   return (
     <section className="wrap section">
-      <h1 className="pageTitle">{T.title}</h1>
+      <h1 className="pageTitle" data-text={T.title}>{T.title}</h1>
       <p className="lede">{T.lede}</p>
       <div className="chips">{T.tiers.map((n, i) => <button key={i} className="chip" aria-pressed={tier === i} onClick={() => setTier(i)}>{n}</button>)}</div>
       <ol className="road">
@@ -18,7 +18,7 @@ export default function Timeline() {
           const isOpen = open === x.id
           const [d, w] = T.items[x.id]
           return (
-            <li key={x.id} className={`stop tier${x.tier} ${isOpen ? 'open' : ''}`} style={{ animationDelay: `${i * 0.05}s` }}>
+            <li key={x.id} className={`stop reveal tier${x.tier} ${isOpen ? 'open' : ''}`} style={{ animationDelay: `${i * 0.05}s` }}>
               <button className="stopHead" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : x.id)}>
                 <span className="yr">{x.year}</span>
                 <span className="film">{x.film}</span>

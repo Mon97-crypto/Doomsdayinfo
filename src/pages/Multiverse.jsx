@@ -67,7 +67,7 @@ export default function Multiverse() {
   return (
     <>
       <section className="wrap section">
-        <h1 className="pageTitle">{L.title}</h1>
+        <h1 className="pageTitle" data-text={L.title}>{L.title}</h1>
         <p className="lede">{L.lede}</p>
         <div className="labGrid">
           <div className="labStage">

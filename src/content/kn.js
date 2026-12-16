@@ -1,5 +1,9 @@
 export default {
   ui: {
+    palette: 'ಪುಟ, ಪಾಠ, ಹೀರೋ ಅಥವಾ ಪದಕ್ಕೆ ಹೋಗಿ…',
+    search: 'ಹುಡುಕಿ',
+    doomMode: 'ಡೂಮ್ ನಿಮ್ಮನ್ನು ಗಮನಿಸಿದ್ದಾನೆ',
+    transmission: 'ಒಳಬರುವ ಸಂದೇಶ',
     brand: 'DOOMSDAY · BRIEFING',
     nav: { home: 'ಮುಖಪುಟ', academy: 'ಅಕಾಡೆಮಿ', multiverse: 'ಮಲ್ಟಿವರ್ಸ್ ಲ್ಯಾಬ್', timeline: 'ಟೈಮ್‌ಲೈನ್', characters: 'ಪಾತ್ರಗಳು', web: 'ಸಂಬಂಧಗಳು', practice: 'ಅಭ್ಯಾಸ', watch: 'ವೀಕ್ಷಣಾ ಯೋಜನೆ' },
     ready: 'ಸಿದ್ಧತೆ',

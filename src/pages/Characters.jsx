@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { useLang } from '../i18n.jsx'
 import { CHARACTERS, LINKS, TEAMS } from '../data.js'
 import Avatar from '../components/Avatar.jsx'
@@ -10,7 +11,8 @@ export default function Characters() {
   const C = t.characters
   const [team, setTeam] = useState('all')
   const [q, setQ] = useState('')
-  const [open, setOpen] = useState(null)
+  const loc = useLocation()
+  const [open, setOpen] = useState(loc.state?.open || null)
   const [cmpMode, setCmpMode] = useState(false)
   const [cmp, setCmp] = useState([])
 
@@ -26,7 +28,7 @@ export default function Characters() {
 
   return (
     <section className="wrap section">
-      <h1 className="pageTitle">{C.title}</h1>
+      <h1 className="pageTitle" data-text={C.title}>{C.title}</h1>
       <p className="lede">{C.lede}</p>
       <div className="tools">
         <input className="search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={C.search} aria-label={C.search} />
@@ -45,7 +47,7 @@ export default function Characters() {
       <p className="countLine">{list.length} {C.shown}</p>
       <div className="cards">
         {list.map((c, i) => (
-          <button key={c.id} className={`card ${cmp.includes(c.id) ? 'picked' : ''}`} style={{ '--c': TEAMS[c.team].color, animationDelay: `${i * 0.02}s` }} onClick={() => click(c)}>
+          <button key={c.id} className={`card holo-card ${cmp.includes(c.id) ? 'picked' : ''}`} data-tilt="14" style={{ '--c': TEAMS[c.team].color, animationDelay: `${i * 0.02}s` }} onClick={() => click(c)}>
             <Avatar c={c} />
             <span><b>{t.chars[c.id][0]}</b><small>{c.actor}</small><small className="teamName">{t.teams[c.team]}</small></span>
           </button>
@@ -68,7 +70,7 @@ export function CharModal({ id, t, onClose, onOpen }) {
   }, [onClose])
   return (
     <div className="modal" role="dialog" aria-modal="true" aria-label={name} onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="mbox rise" style={{ '--c': TEAMS[c.team].color }}>
+      <div className="mbox dossier rise" style={{ '--c': TEAMS[c.team].color }}>
         <button className="x" onClick={onClose} aria-label={t.ui.close} autoFocus>×</button>
         <div className="mHead"><Avatar c={c} size={76} /><div><h2>{name}</h2><span className="teamName">{t.teams[c.team]}</span></div></div>
         <dl className="dl">

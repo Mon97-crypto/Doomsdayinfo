@@ -1,5 +1,9 @@
 export default {
   ui: {
+    palette: 'పేజీ, పాఠం, హీరో లేదా పదానికి వెళ్ళండి…',
+    search: 'వెతకండి',
+    doomMode: 'డూమ్ మిమ్మల్ని గమనించాడు',
+    transmission: 'వస్తున్న సందేశం',
     brand: 'DOOMSDAY · BRIEFING',
     nav: { home: 'హోమ్', academy: 'అకాడమీ', multiverse: 'మల్టీవర్స్ ల్యాబ్', timeline: 'టైమ్‌లైన్', characters: 'పాత్రలు', web: 'సంబంధాలు', practice: 'ప్రాక్టీస్', watch: 'వాచ్ ప్లాన్' },
     ready: 'సన్నద్ధత',

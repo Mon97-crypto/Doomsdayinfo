@@ -21,7 +21,7 @@ export default function Web() {
   const lit = new Set(mine.flatMap((l) => [l[0], l[1]]))
   return (
     <section className="wrap section">
-      <h1 className="pageTitle">{t.web.title}</h1>
+      <h1 className="pageTitle" data-text={t.web.title}>{t.web.title}</h1>
       <p className="lede">{t.web.lede}</p>
       <div className="webGrid">
         <svg viewBox={`-80 -10 ${S + 160} ${S + 20}`} className="web" role="img" aria-label={t.web.title}>
