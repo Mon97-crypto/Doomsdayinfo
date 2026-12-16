@@ -48,9 +48,9 @@ export function initFX() {
 
   // reveal-on-scroll
   const io = new IntersectionObserver((entries) => {
-    for (const en of entries) if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target) }
+    for (const en of entries) if (en.isIntersecting) { en.target.dataset.in = '1'; io.unobserve(en.target) }
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 })
-  const scan = () => document.querySelectorAll('.reveal:not(.in):not([data-io])').forEach((el) => { el.dataset.io = '1'; io.observe(el) })
+  const scan = () => document.querySelectorAll('.reveal:not([data-in]):not([data-io])').forEach((el) => { el.dataset.io = '1'; io.observe(el) })
   const mo = new MutationObserver(scan)
   mo.observe(document.body, { childList: true, subtree: true })
   scan()

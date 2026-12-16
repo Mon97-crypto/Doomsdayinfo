@@ -97,8 +97,6 @@ nav.scroll a.active { color: #03140a; background: var(--doom) }
 .heroArt { perspective: 900px }
 .mask { width: 100%; height: auto; display: block; filter: drop-shadow(0 0 50px rgba(53, 224, 122, .28)); transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)); transition: transform .25s ease-out; animation: float 6s ease-in-out infinite }
 @keyframes float { 50% { translate: 0 -10px } }
-.mask .eyes { transition: transform .15s ease-out; animation: blink 5s infinite }
-@keyframes blink { 0%, 46%, 50%, 100% { opacity: 1 } 48% { opacity: .2 } }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 34px 0 0 }
 .facts div { background: rgba(10, 17, 12, .92); padding: 14px 16px }
 .facts dt { color: var(--mute); font-size: 13px }
@@ -442,8 +440,8 @@ kbd { white-space: nowrap; font: 600 12px var(--body); border: 1px solid var(--l
 
 /* reveal on scroll */
 .reveal { opacity: 0; translate: 0 26px; transition: opacity .7s cubic-bezier(.2, .7, .2, 1), translate .7s cubic-bezier(.2, .7, .2, 1), transform .45s cubic-bezier(.2, .7, .2, 1), border-color .25s, box-shadow .3s }
-.reveal.in { opacity: 1; translate: 0 0 }
-.reveal.in.card:hover, .reveal.in.feature:hover { translate: 0 -5px }
+.reveal[data-in] { opacity: 1; translate: 0 0 }
+.reveal[data-in].card:hover, .reveal[data-in].feature:hover { translate: 0 -5px }
 
 /* echo page titles */
 .pageTitle { position: relative; isolation: isolate }
@@ -577,3 +575,23 @@ html.doom-mode .cosmos-bg { filter: hue-rotate(-90deg) saturate(2) }
   .pageTitle::before { font-size: 1.4em }
 }
 main, .page { overflow-x: clip }
+
+/* realistic Doom mask: living eyes */
+.mask { filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .7)) drop-shadow(0 0 60px rgba(53, 224, 122, .22)) }
+.mask .pupilTrack { transition: transform .18s ease-out }
+.mask .eyes { transform-box: view-box; transform-origin: 200px 214px; animation: lids 6.5s infinite }
+.mask .eyes.narrow { animation: none; transform: scaleY(.55) }
+@keyframes lids { 0%, 62%, 66%, 100% { transform: scaleY(1) } 64% { transform: scaleY(.05) } }
+.mask .eyeCore { animation: burn 2.6s infinite steps(1, end) }
+@keyframes burn { 0% { opacity: 1 } 7% { opacity: .78 } 9% { opacity: 1 } 41% { opacity: .9 } 43% { opacity: 1 } 77% { opacity: .7 } 79% { opacity: 1 } }
+.mask .pupil { transform-box: fill-box; transform-origin: center; transition: transform .3s }
+.mask.glare .pupil { transform: scaleX(.45) }
+.mask .bloom { animation: flare 4s ease-in-out infinite; transition: opacity .3s }
+.mask.glare .bloom { opacity: 1; animation-duration: .9s }
+@keyframes flare { 0%, 100% { opacity: .75 } 50% { opacity: 1 } 70% { opacity: .55 } }
+.mask .spill { animation: flare 4s ease-in-out infinite }
+.mask .embers circle { opacity: 0; animation: ember 3.3s ease-out infinite }
+@keyframes ember { 0% { opacity: 0; transform: translate(0, 0) } 15% { opacity: 1 } 100% { opacity: 0; transform: translate(var(--ex, 6px), -70px) scale(.3) } }
+.mask .embers circle:nth-child(odd) { --ex: -10px }
+html.doom-mode .mask .eyes, html.doom-mode .mask .bloom, html.doom-mode .mask .spill, html.doom-mode .mask .embers { filter: hue-rotate(-140deg) saturate(2.4) brightness(1.1) }
+@media (prefers-reduced-motion: reduce) { .mask .eyes, .mask .eyeCore, .mask .bloom, .mask .spill, .mask .embers circle { animation: none } }
