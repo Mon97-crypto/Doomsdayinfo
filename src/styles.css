@@ -636,3 +636,19 @@ html.doom-mode .mask .eyes, html.doom-mode .mask .bloom, html.doom-mode .mask .s
 .credit { display: table; margin-top: 8px; font-size: 12.5px; color: var(--mute); text-decoration: none; border-bottom: 1px dotted currentColor }
 .credit:hover { color: var(--doom) }
 @media (max-width: 480px) { .mHead .portrait.big { width: 96px } .mHead h2 { font-size: 24px } }
+
+/* dedication v2: bigger, brighter, framed */
+.dedication { padding: 14px 12px 6px }
+.dedication::after { display: none }
+.dedication { gap: 0 }
+.dedication .dText { position: relative; display: inline-block; padding: 0;
+  font: 800 clamp(20px, 3.6vw, 38px)/1.15 "Cinzel", "Anton", serif; letter-spacing: .12em;
+  background: linear-gradient(100deg, #ffe7a3 0%, #fff8e1 18%, #f2c75c 36%, #ffffff 50%, #f2c75c 64%, #fff8e1 82%, #ffe7a3 100%); background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, .9)) drop-shadow(0 0 18px rgba(242, 199, 92, .75)) drop-shadow(0 0 40px rgba(242, 199, 92, .35)) }
+.dPill { display: inline-flex; align-items: center; max-width: 100%; padding: 10px clamp(14px, 3vw, 34px); border-radius: 999px;
+  background: linear-gradient(180deg, rgba(60, 44, 12, .94), rgba(22, 16, 5, .94)); border: 1.5px solid rgba(242, 199, 92, .9);
+  box-shadow: 0 0 0 4px rgba(242, 199, 92, .12), 0 0 34px rgba(242, 199, 92, .45), inset 0 0 22px rgba(242, 199, 92, .22) }
+.dedication { isolation: isolate }
+.dedication .dHeart { font-size: clamp(18px, 2.6vw, 28px); margin: 0 clamp(8px, 2vw, 18px); color: #ffd877; text-shadow: 0 0 16px #f2c75c, 0 0 30px #f2c75c }
+@media (max-width: 480px) { .dedication .dHeart { display: none } .dedication .dText { letter-spacing: .05em; font-size: clamp(16px, 5.2vw, 22px) } }

@@ -26,7 +26,7 @@ export default function App() {
       <Cosmos />
       <div className="grain" aria-hidden="true" />
       <div className="scrollbar" aria-hidden="true" />
-      <div className="dedication" role="note"><span className="dHeart" aria-hidden="true">✦</span><span className="dText">For Sathish and Divya</span><span className="dHeart" aria-hidden="true">✦</span></div>
+      <div className="dedication" role="note"><span className="dPill"><span className="dHeart" aria-hidden="true">✦</span><span className="dText">For Sathish and Divya</span><span className="dHeart" aria-hidden="true">✦</span></span></div>
       <Header />
       <div className="portal" key={'p' + loc.pathname} aria-hidden="true"><i /><i /></div>
       <main key={loc.pathname} className="page">
